@@ -249,7 +249,13 @@ def create_analysis_plan(
     matched_fragments = []
 
     for fragment, tests in test_map.items():
-        if fragment.lower() in issue_text:
+        if (
+            fragment.lower() in issue_text
+            or (
+                skill_name == 'job-concurrency-review'
+                and fragment.lower().replace('_', '') in issue_text
+            )
+        ):
             matched_fragments.append(fragment)
 
             for test in tests:
