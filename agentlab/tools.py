@@ -1166,7 +1166,9 @@ class ToolExecutor:
                     'include',
                     'tests',
                     'app',
-                    'CMakeLists.txt'
+                    'CMakeLists.txt',
+                    'README.md',
+                    'docs'
                 ]
 
                 unstaged = self.run_cmd(
