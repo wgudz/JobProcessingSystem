@@ -1,10 +1,14 @@
 import json
 import unittest
 
+from pathlib import Path
+from unittest.mock import patch
+
 from agentlab.runner import (
     create_analysis_plan,
     build_docs_only_concurrency_report,
-    has_required_concurrency_risk
+    has_required_concurrency_risk,
+    run_agent
 )
 
 
@@ -191,7 +195,127 @@ class SK202ContractTest(unittest.TestCase):
                 '## Risks\nBrak klasyfikacji.'
             )
         )
+    def test_source_diff_is_not_documentation_only(self):
+        plan = [
+            {
+                'tool': 'git_diff',
+                'required': True,
+                'status': 'DONE',
+                'evidence_id': 'EVID-001'
+            }
+        ]
 
+        evidence = [
+            {
+                'id': 'EVID-001',
+                'tool': 'git_diff',
+                'result': {
+                    'status': 'OK',
+                    'stdout': json.dumps({
+                        'unstaged': (
+                            'diff --git a/src/job.cpp b/src/job.cpp\n'
+                            '-old_code\n'
+                            '+new_code\n'
+                        ),
+                        'staged': ''
+                    })
+                }
+            }
+        ]
 
+        self.assertIsNone(
+            build_docs_only_concurrency_report(
+                evidence,
+                plan
+            )
+        )
+    def test_concurrency_final_prompt_contains_diff(self):
+        diff = (
+            'diff --git a/include/job_system/thread_safe_queue.h '
+            'b/include/job_system/thread_safe_queue.h\n'
+            '-    condition_.notify_all();\n'
+        )
+
+        class Provider:
+            model = 'mock'
+            final_prompt = ''
+
+            def chat(self, messages, tools):
+                if tools:
+                    return {
+                        'content': '',
+                        'tool_calls': []
+                    }
+
+                self.final_prompt = messages[-1]['content']
+
+                return {
+                    'content': (
+                        '## Facts\nEVID-002\n'
+                        '## Hypotheses\nNone.\n'
+                        '## Minimal fix\nRestore notification.\n'
+                        '## Test plan\nTest queue shutdown.\n'
+                        '## Risks\n'
+                        'Pewne naruszenie kontraktu: lost wake-up.\n'
+                        '## Final result\nChange rejected.'
+                    ),
+                    'tool_calls': []
+                }
+
+        def fake_execute(name, arguments):
+            return {
+                'tool': name,
+                'status': 'OK',
+                'exit_code': 0,
+                'stdout': json.dumps({
+                    'unstaged': diff,
+                    'staged': ''
+                }) if name == 'git_diff' else '',
+                'stderr': '',
+                'error': '',
+                'truncated': False,
+                'duration_ms': 0
+            }
+
+        root = Path(__file__).resolve().parents[1]
+        provider = Provider()
+
+        issue = {
+            'title': 'Concurrency review: ThreadSafeQueue',
+            'symptoms': 'Queue shutdown change',
+            'expected': 'Preserve wake-up behaviour',
+            'suspected_tests': ['thread_safe_queue_test']
+        }
+
+        with patch(
+            'agentlab.runner.ToolExecutor.execute',
+            side_effect=fake_execute
+        ):
+            result = run_agent(
+                project_root=root,
+                workspace=root,
+                skill_name='job-concurrency-review',
+                provider=provider,
+                issue_id='TEST-SK202',
+                issue=issue,
+                allow_exec=False
+            )
+
+        self.assertEqual(result.status, 'COMPLETED')
+
+        self.assertIn(
+            '-    condition_.notify_all();',
+            provider.final_prompt
+        )
+
+        self.assertIn(
+            'A passing test cannot invalidate',
+            provider.final_prompt
+        )
+
+        self.assertIn(
+            'read_file',
+            [event['tool'] for event in result.events]
+        )
 if __name__ == '__main__':
     unittest.main()

@@ -1106,10 +1106,17 @@ def run_agent(
                 + ''.join('\n' + h for h in FINAL_HEADINGS)
                 + '\nEvery fact about source code or tests must cite '
                 + 'at least one existing EVID-* identifier.'
-                + '\nIf the focused test passes, state only that the '
-                + 'reported symptom was not reproduced. Do not infer a '
-                + 'previous-build failure, transient failure, root cause '
-                + 'or clean repository state without direct evidence.'
+                + (
+                    '\nA passing focused test does not disprove a '
+                    'concurrency contract violation demonstrated by '
+                    'the source code and git_diff.'
+                    if skill_name == 'job-concurrency-review'
+                    else
+                    '\nIf the focused test passes, state only that the '
+                    'reported symptom was not reproduced. Do not infer a '
+                    'previous-build failure, transient failure, root cause '
+                    'or clean repository state without direct evidence.'
+                )
                 + '\n\nAnalysis plan prepared by the application:\n'
                 + json.dumps(
                     plan,
@@ -1709,7 +1716,39 @@ def run_agent(
                     '- Use the required English section headings verbatim, but write '
                     'the section contents in Polish.'
                 )
+            if skill_name == 'job-concurrency-review':
+                for event in evidence:
+                    if event['tool'] != 'git_diff':
+                        continue
 
+                    raw_diff = event['result'].get('stdout', '')
+
+                    try:
+                        diff_data = json.loads(raw_diff)
+                    except json.JSONDecodeError:
+                        diff_data = None
+
+                    if isinstance(diff_data, dict):
+                        actual_diff = '\n'.join(
+                            diff_data.get(key, '')
+                            for key in ('unstaged', 'staged')
+                        )
+                    else:
+                        actual_diff = raw_diff
+
+                    final_rules += (
+                        '\n\nActual git diff (' + event['id'] + '):\n'
+                        + actual_diff
+                    )
+
+                final_rules += (
+                    '\n\nAnalyze the removed and added lines explicitly. '
+                    'Compare them with the existing source implementation. '
+                    'A passing test cannot invalidate a demonstrated '
+                    'code-level contract violation. '
+                    'Start the Risks section with exactly one required '
+                    'Polish risk phrase, including its colon.'
+                )
             messages.append({
                 'role': 'system',
                 'content': final_rules
