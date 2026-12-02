@@ -511,6 +511,10 @@ def build_pr_messages(
                 'Use actual evidence IDs, never invented IDs.\n'
                 'An empty local_tests list means no test results were '
                 'declared, not that tests were never executed.\n\n'
+                'Missing verification alone is not a blocker comment.\n'
+                'Use a question comment for missing verification.\n'
+                'If any review comments exist, do not write '
+                '"Brak dodatkowych komentarzy."\n\n'
                 '## Facts\n'
                 '- Scope, ticket compliance and evidence.\n\n'
                 '## Hypotheses\n'
@@ -730,7 +734,7 @@ def validate_pr_report(
         categories.append(category)
 
     if (
-        recommendation == 'approve'
+        recommendation in ('approve', 'insufficient_evidence')
         and 'blocker' in categories
     ):
         return False

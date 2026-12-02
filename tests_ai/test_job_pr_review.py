@@ -889,6 +889,18 @@ class GitCompareTest(unittest.TestCase):
                         policy
                     )
                 )
+
+
+                self.assertFalse(
+            validate_pr_report(
+                report.replace(
+                    'Recommendation: changes_requested',
+                    'Recommendation: insufficient_evidence'
+                ),
+                evidence,
+                policy
+            )
+        )
 class PRInputTest(unittest.TestCase):
 
     def make_issue(self):
