@@ -1,0 +1,42 @@
+{
+  "session": {
+    "id": "dedc718397314228ad5cc5d78c37ba01",
+    "repo_sha": "170a4e01efb44fa8df0da39f857207051041d90f",
+    "provider": "OllamaProvider",
+    "model": "qwen3:4b",
+    "skill": "job-pr-review",
+    "allow_exec": false,
+    "program_version": "0.1"
+  },
+  "evidence": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "status": "OK",
+      "exit_code": null,
+      "duration_ms": 111,
+      "truncated": false,
+      "error": "",
+      "sha256": "061ddd2d04d4a6bd46093d8c21151e57462fa3c7805890066b637d306c95fd49",
+      "stdout": "{\"branch\": \"test/sk203-missing-evidence\", \"head\": \"170a4e01efb44fa8df0da39f857207051041d90f\", \"working_tree\": []}",
+      "stderr": ""
+    },
+    {
+      "id": "EVID-002",
+      "tool": "git_compare",
+      "arguments": {
+        "base": "f0e10f33f510c94e284cc3768a559fb7e544d02d",
+        "head": "170a4e01efb44fa8df0da39f857207051041d90f"
+      },
+      "status": "OK",
+      "exit_code": 0,
+      "duration_ms": 254,
+      "truncated": false,
+      "error": "",
+      "sha256": "c2ebf34306a18cd66048275936717db0ad8dd4c5336c7eb8d457a97348d82017",
+      "stdout": "{\"base\": \"f0e10f33f510c94e284cc3768a559fb7e544d02d\", \"head\": \"170a4e01efb44fa8df0da39f857207051041d90f\", \"changed_files\": [\"tests/thread_safe_queue_test.cpp\"], \"reviewed_files\": [\"tests/thread_safe_queue_test.cpp\"], \"omitted_files\": [], \"scope\": [\"src\", \"include\", \"tests\", \"app\", \"CMakeLists.txt\", \"README.md\", \"docs\", \"Jenkinsfile.ai\"], \"diff\": \"diff --git a/tests/thread_safe_queue_test.cpp b/tests/thread_safe_queue_test.cpp\\nindex b31db60..9725195 100644\\n--- a/tests/thread_safe_queue_test.cpp\\n+++ b/tests/thread_safe_queue_test.cpp\\n@@ -14,6 +14,7 @@ int main()\\n     REQUIRE(queue.empty());\\n \\n     queue.push(42);\\n+    queue.push(43);\\n \\n     REQUIRE(!queue.empty());\\n \\n@@ -21,8 +22,15 @@ int main()\\n \\n     REQUIRE(value.has_value());\\n     REQUIRE(value.value() == 42);\\n-\\n     REQUIRE(value == 42);\\n+\\n+    REQUIRE(!queue.empty());\\n+\\n+    auto second = queue.waitAndPop();\\n+\\n+    REQUIRE(second.has_value());\\n+    REQUIRE(second.value() == 43);\\n+\\n     REQUIRE(queue.empty());\\n \\n \\n\"}",
+      "stderr": ""
+    }
+  ]
+}

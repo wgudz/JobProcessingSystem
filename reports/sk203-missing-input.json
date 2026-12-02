@@ -1,0 +1,20 @@
+{
+    "expected":  "Preserve existing assertions and verify FIFO ordering without modifying production code.",
+    "title":  "Improve queue FIFO test coverage",
+    "suspected_tests":  [
+                            "thread_safe_queue_test"
+                        ],
+    "pr":  {
+               "ci_status":  "unknown",
+               "local_tests":  [
+
+                               ],
+               "head":  "170a4e01efb44fa8df0da39f857207051041d90f",
+               "release_requirements":  {
+                                            "require_full_ctest":  true,
+                                            "require_ci":  false
+                                        },
+               "base":  "f0e10f33f510c94e284cc3768a559fb7e544d02d"
+           },
+    "symptoms":  "Extend queue test to verify FIFO ordering."
+}

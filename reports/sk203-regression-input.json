@@ -1,0 +1,20 @@
+{
+    "expected":  "Preserve FIFO ordering within the same priority and return the element removed from the queue.",
+    "title":  "Refactor queue element extraction",
+    "suspected_tests":  [
+                            "thread_safe_queue_test"
+                        ],
+    "pr":  {
+               "ci_status":  "unknown",
+               "local_tests":  [
+
+                               ],
+               "head":  "985c6596b120e9dbf8c643935a0011f694f00ee3",
+               "release_requirements":  {
+                                            "require_full_ctest":  true,
+                                            "require_ci":  false
+                                        },
+               "base":  "6976775fd550c4a5ab1115b103460f51d432182b"
+           },
+    "symptoms":  "Change element extraction in ThreadSafeQueue waitAndPop."
+}

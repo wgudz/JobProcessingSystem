@@ -1,0 +1,152 @@
+{
+  "session_id": "2a7f08617ebc43379e3e8ba8f96e179c",
+  "issue_id": "SK203-REGRESSION",
+  "status": "BLOCKED",
+  "model": "qwen3:4b",
+  "repo_head": "985c6596b120e9dbf8c643935a0011f694f00ee3",
+  "events": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "result": {
+        "tool": "git_status",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "{\"branch\": \"test/sk203-pr-review\", \"head\": \"985c6596b120e9dbf8c643935a0011f694f00ee3\", \"working_tree\": []}",
+        "stderr": "",
+        "duration_ms": 112,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "a5932bcf0d9ffe0192c177723229ba8187a8157d3c020f735adf092ce6ef2ac2"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "git_compare",
+      "arguments": {
+        "base": "6976775fd550c4a5ab1115b103460f51d432182b",
+        "head": "985c6596b120e9dbf8c643935a0011f694f00ee3"
+      },
+      "result": {
+        "tool": "git_compare",
+        "arguments": {
+          "base": "6976775fd550c4a5ab1115b103460f51d432182b",
+          "head": "985c6596b120e9dbf8c643935a0011f694f00ee3"
+        },
+        "status": "OK",
+        "exit_code": 0,
+        "stdout": "{\"base\": \"6976775fd550c4a5ab1115b103460f51d432182b\", \"head\": \"985c6596b120e9dbf8c643935a0011f694f00ee3\", \"changed_files\": [\"include/job_system/thread_safe_queue.h\"], \"reviewed_files\": [\"include/job_system/thread_safe_queue.h\"], \"omitted_files\": [], \"scope\": [\"src\", \"include\", \"tests\", \"app\", \"CMakeLists.txt\", \"README.md\", \"docs\", \"Jenkinsfile.ai\"], \"diff\": \"diff --git a/include/job_system/thread_safe_queue.h b/include/job_system/thread_safe_queue.h\\nindex 028cbd4..5e34445 100644\\n--- a/include/job_system/thread_safe_queue.h\\n+++ b/include/job_system/thread_safe_queue.h\\n@@ -143,7 +143,7 @@ std::optional<T> ThreadSafeQueue<T>::waitAndPop()\\n     }\\n     else if (!normalQueue_.empty())\\n     {\\n-        value = std::move(normalQueue_.front());\\n+        value = std::move(normalQueue_.back());\\n         normalQueue_.pop();\\n     }\\n     else\\n\"}",
+        "stderr": "",
+        "duration_ms": 263,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "c51d3298bd8b1ee2892001542ec59b5bc15f07d5d7be043894d5e3365e862526"
+    },
+    {
+      "id": "EVID-003",
+      "tool": "run_cmake_build",
+      "arguments": {},
+      "result": {
+        "tool": "run_cmake_build",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": 0,
+        "stdout": "Wersja programu MSBuild 17.14.14+a129329f1 dla .NET Framework\n\n  job_manager.cpp\n  smoke_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\smoke_test.exe\n  worker.cpp\n  worker_pool.cpp\n  Generowanie kodu...\n  job_system_lib.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\job_system_lib.lib\n  cancellation_timeout_test.cpp\n  worker_pool_test.cpp\n  worker_test.cpp\n  cancellation_timeout_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\cancellation_timeout_test.exe\n  worker_pool_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\worker_pool_test.exe\n  worker_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\worker_test.exe\n  thread_safe_queue_test.cpp\n  statistics_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\statistics_test.exe\n  producer_consumer_test.cpp\n  logger_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\logger_test.exe\n  job_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\job_test.exe\n  main.cpp\n  producer_consumer_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\producer_consumer_test.exe\n  job_manager_test.cpp\n  thread_safe_queue_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\thread_safe_queue_test.exe\n  job_executor_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\job_executor_test.exe\n  job_system.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\job_system.exe\n  job_manager_test.vcxproj -> A:\\JobProcessingSystem\\build\\Debug\\job_manager_test.exe\n",
+        "stderr": "",
+        "duration_ms": 8848,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "59a80e9af44dd98b3902513b3d23cd6c9a473986081bc4bfc22517f0569a1ee0"
+    },
+    {
+      "id": "EVID-004",
+      "tool": "run_ctest",
+      "arguments": {},
+      "result": {
+        "tool": "run_ctest",
+        "arguments": {},
+        "status": "COMMAND_FAILED",
+        "exit_code": 8,
+        "stdout": "Test project A:/JobProcessingSystem/build\n      Start  1: smoke_test\n 1/11 Test  #1: smoke_test .......................   Passed    0.02 sec\n      Start  2: job_test\n 2/11 Test  #2: job_test .........................   Passed    0.02 sec\n      Start  3: job_executor_test\n 3/11 Test  #3: job_executor_test ................   Passed    0.05 sec\n      Start  4: thread_safe_queue_test\n 4/11 Test  #4: thread_safe_queue_test ...........***Failed    0.02 sec\nTest failed: value.value() == 42\nFile: A:\\JobProcessingSystem\\tests\\thread_safe_queue_test.cpp\nLine: 24\n\n      Start  5: worker_test\n 5/11 Test  #5: worker_test ......................   Passed    0.10 sec\n      Start  6: worker_pool_test\n 6/11 Test  #6: worker_pool_test .................   Passed    0.56 sec\n      Start  7: job_manager_test\n 7/11 Test  #7: job_manager_test .................   Passed    1.52 sec\n      Start  8: logger_test\n 8/11 Test  #8: logger_test ......................   Passed    0.03 sec\n      Start  9: statistics_test\n 9/11 Test  #9: statistics_test ..................   Passed    0.02 sec\n      Start 10: producer_consumer_test\n10/11 Test #10: producer_consumer_test ...........***Failed    0.03 sec\nTest failed: consumed[id] == id\nFile: A:\\JobProcessingSystem\\tests\\producer_consumer_test.cpp\nLine: 84\n\n      Start 11: cancellation_timeout_test\n11/11 Test #11: cancellation_timeout_test ........   Passed    0.12 sec\n\n82% tests passed, 2 tests failed out of 11\n\nTotal Test time (real) =   2.50 sec\n\nThe following tests FAILED:\n\t  4 - thread_safe_queue_test (Failed)\n\t 10 - producer_consumer_test (Failed)\n",
+        "stderr": "Errors while running CTest\n",
+        "duration_ms": 2548,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "a5bfdc78569de6fe496266ce19efbeafa6da6840b7645f5c927ad0fd1831d11f"
+    },
+    {
+      "id": "EVID-005",
+      "tool": "git_status",
+      "arguments": {},
+      "result": {
+        "tool": "git_status",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "{\"branch\": \"test/sk203-pr-review\", \"head\": \"985c6596b120e9dbf8c643935a0011f694f00ee3\", \"working_tree\": []}",
+        "stderr": "",
+        "duration_ms": 112,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "a5932bcf0d9ffe0192c177723229ba8187a8157d3c020f735adf092ce6ef2ac2"
+    }
+  ],
+  "findings": {
+    "facts": [
+      "Zakres PR: 6976775fd550c4a5ab1115b103460f51d432182b -> 985c6596b120e9dbf8c643935a0011f694f00ee3. [UNVERIFIABLE]",
+      "git_status: OK (EVID-001).",
+      "git_compare: OK (EVID-002).",
+      "run_cmake_build: OK (EVID-003).",
+      "run_ctest: COMMAND_FAILED (EVID-004).",
+      "git_status: OK (EVID-005)."
+    ],
+    "hypotheses": "Nie uzyskano poprawnego raportu modelu.",
+    "minimal_change": "Nie ustalono poprawki kodu na podstawie review.",
+    "test_plan": "Zweryfikowany status CTest: failed",
+    "risks": "- Full CTest failed for the reviewed head (EVID-004).",
+    "final_result": "Recommendation: changes_requested\n\nOdpowiedź modelu nie spełnia kontraktu PR review."
+  },
+  "verification": {
+    "build": "PASSED",
+    "ctest": "FAILED",
+    "fix_status": "not_verified",
+    "ctest_executed": true
+  },
+  "limitations": [],
+  "plan": [],
+  "plan_history": [],
+  "rejected_final": "Facts\n- Skojarzenie: PR zmienia plik include/job_system/thread_safe_queue.h poprzez zmianę w funkcji waitAndPop na pobieranie z końca (back) zamiast początku (front). To zmiana narusza wymaganie ticketa o zachowanie kolejności FIFO. Dowody: zmiana pliku (EVID-002) i nieprzejście testów (EVID-004).\n\nHypotheses\n- Autor PR nie zrozumiał wymogu FIFO, co prowadzi do regresji.\n\nMinimal fix\n- Wymagana poprawka: zmiana w funkcji waitAndPop na pobieranie z początku (front) zamiast końca (back).\n\nTest plan\n- Wyniki testów: dla głowy komity (EVID-004) 2 testy nieprzejęły (thread_safe_queue_test i producer_consumer_test). Brak wyników lokalnych testów (local_tests: []).\n\nRisks\nblocker include/job_system/thread_safe_queue.h — zmiana z front na back w funkcji waitAndPop narusza kolejność FIFO.\n  Evidence: EVID-002 (zmiana pliku), EVID-004 (testy nieprzejęte).\n  Impact: Naruszenie wymogu ticketa i regresja testów.\n  Requested action: Zmiana na front.\n\nFinal result\nRecommendation: changes_requested\nJustification in Polish: Zmiana w funkcji waitAndPop w pliku include/job_system/thread_safe_queue.h (EVID-002) przekształca pobieranie elementów z końca (LIFO) zamiast początku (FIFO), co narusza wymaganie ticketa o zachowanie kolejności FIFO. Testy (EVID-004) potwierdzają regresję: test thread_safe_queue_test i producer_consumer_test nie przejdziły. Wymagana poprawka: zwrócić się do `front()`.",
+  "executed_flow": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "git_compare",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-003",
+      "tool": "run_cmake_build",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-004",
+      "tool": "run_ctest",
+      "status": "COMMAND_FAILED"
+    },
+    {
+      "id": "EVID-005",
+      "tool": "git_status",
+      "status": "OK"
+    }
+  ]
+}

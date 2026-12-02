@@ -1,0 +1,85 @@
+{
+  "session_id": "dedc718397314228ad5cc5d78c37ba01",
+  "issue_id": "SK203-MISSING",
+  "status": "BLOCKED",
+  "model": "qwen3:4b",
+  "repo_head": "170a4e01efb44fa8df0da39f857207051041d90f",
+  "events": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "result": {
+        "tool": "git_status",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "{\"branch\": \"test/sk203-missing-evidence\", \"head\": \"170a4e01efb44fa8df0da39f857207051041d90f\", \"working_tree\": []}",
+        "stderr": "",
+        "duration_ms": 111,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "061ddd2d04d4a6bd46093d8c21151e57462fa3c7805890066b637d306c95fd49"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "git_compare",
+      "arguments": {
+        "base": "f0e10f33f510c94e284cc3768a559fb7e544d02d",
+        "head": "170a4e01efb44fa8df0da39f857207051041d90f"
+      },
+      "result": {
+        "tool": "git_compare",
+        "arguments": {
+          "base": "f0e10f33f510c94e284cc3768a559fb7e544d02d",
+          "head": "170a4e01efb44fa8df0da39f857207051041d90f"
+        },
+        "status": "OK",
+        "exit_code": 0,
+        "stdout": "{\"base\": \"f0e10f33f510c94e284cc3768a559fb7e544d02d\", \"head\": \"170a4e01efb44fa8df0da39f857207051041d90f\", \"changed_files\": [\"tests/thread_safe_queue_test.cpp\"], \"reviewed_files\": [\"tests/thread_safe_queue_test.cpp\"], \"omitted_files\": [], \"scope\": [\"src\", \"include\", \"tests\", \"app\", \"CMakeLists.txt\", \"README.md\", \"docs\", \"Jenkinsfile.ai\"], \"diff\": \"diff --git a/tests/thread_safe_queue_test.cpp b/tests/thread_safe_queue_test.cpp\\nindex b31db60..9725195 100644\\n--- a/tests/thread_safe_queue_test.cpp\\n+++ b/tests/thread_safe_queue_test.cpp\\n@@ -14,6 +14,7 @@ int main()\\n     REQUIRE(queue.empty());\\n \\n     queue.push(42);\\n+    queue.push(43);\\n \\n     REQUIRE(!queue.empty());\\n \\n@@ -21,8 +22,15 @@ int main()\\n \\n     REQUIRE(value.has_value());\\n     REQUIRE(value.value() == 42);\\n-\\n     REQUIRE(value == 42);\\n+\\n+    REQUIRE(!queue.empty());\\n+\\n+    auto second = queue.waitAndPop();\\n+\\n+    REQUIRE(second.has_value());\\n+    REQUIRE(second.value() == 43);\\n+\\n     REQUIRE(queue.empty());\\n \\n \\n\"}",
+        "stderr": "",
+        "duration_ms": 254,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "c2ebf34306a18cd66048275936717db0ad8dd4c5336c7eb8d457a97348d82017"
+    }
+  ],
+  "findings": {
+    "facts": [
+      "Zakres PR: f0e10f33f510c94e284cc3768a559fb7e544d02d -> 170a4e01efb44fa8df0da39f857207051041d90f. [UNVERIFIABLE]",
+      "git_status: OK (EVID-001).",
+      "git_compare: OK (EVID-002)."
+    ],
+    "hypotheses": "Nie uzyskano poprawnego raportu modelu.",
+    "minimal_change": "Nie ustalono poprawki kodu na podstawie review.",
+    "test_plan": "Zweryfikowany status CTest: not_run",
+    "risks": "- Verified full CTest result is missing.",
+    "final_result": "Recommendation: insufficient_evidence\n\nOdpowiedź modelu nie spełnia kontraktu PR review."
+  },
+  "verification": {
+    "build": "NOT_RUN",
+    "ctest": "NOT_RUN",
+    "fix_status": "not_verified",
+    "ctest_executed": false
+  },
+  "limitations": [
+    "CTest was not executed."
+  ],
+  "plan": [],
+  "plan_history": [],
+  "rejected_final": "## Facts\n- Przeglądany zakres komitów: base `f0e10f33f510c94e284cc3768a559fb7e544d02d` → head `170a4e01efb44fa8df0da39f857207051041d90f`.\n- Zmienione pliki: `tests/thread_safe_queue_test.cpp`.\n- Zakres biletu: Weryfikacja kolejki FIFO bez modyfikacji produkcji.\n- Status CI: `unknown`.\n- Dostępne dowody testów: `local_tests` jest pusty (brak zadeklarowanych wyników testów).\n- Wymagane wersje wydania: `require_full_ctest: true`.\n\n## Hypotheses\nBrak potwierdzenia poprawności testów przez uruchomienie pełnego CTest. Nie ma dowodów, że zmiana w pliku testowego zapewnia poprawną kolejność FIFO.\n\n## Minimal fix\nBrak koniecznych poprawek. Zmiana w pliku testowy jest zgodna z wymaganiami biletu.\n\n## Test plan\n- Wykonane testy: Brak wyników testów (lista `local_tests` jest pusta).\n- Brak weryfikacji: Pełny CTest nie został uruchomiony (zgodnie z polityką aplikacji: `ctest_status: \"not_run\"`).\n- Wymagane weryfikacje: Pełny CTest jest wymagany przez wersje wydania, ale nie został wykonany.\n\n## Risks\n[blocker] PR — brak wykonania pełnego CTest.  \nEvidence: EVID-002, EVID-001.  \nImpact: Wymagane jest potwierdzenie poprawności kolejki FIFO przez pełny CTest, co jest konieczne dla wydania.  \nRequested action: Uruchom pełny CTest dla komita head i potwierdź poprawność kolejki FIFO.\n\nBrak dodatkowych komentarzy.\n\n## Final result\nRecommendation: insufficient_evidence\nWeryfikacja pełnego CTest jest wymagana przez wersje wydania, ale nie została wykonana. Brak dowodów, że zmiana zapewnia poprawną kolejność FIFO. Zmiana testowa jest zgodna z biletą, ale brak potwierdzenia poprawności przez uruchomienie CTest.",
+  "executed_flow": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "git_compare",
+      "status": "OK"
+    }
+  ]
+}

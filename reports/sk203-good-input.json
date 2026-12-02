@@ -1,0 +1,20 @@
+{
+    "expected":  "Preserve existing assertions and verify that values 42 and 43 are popped in insertion order without modifying production code.",
+    "title":  "Improve queue FIFO test coverage",
+    "suspected_tests":  [
+                            "thread_safe_queue_test"
+                        ],
+    "pr":  {
+               "ci_status":  "unknown",
+               "base":  "9465e450ee4fd3cba100696d5cf4ad4982cb774a",
+               "release_requirements":  {
+                                            "require_full_ctest":  true,
+                                            "require_ci":  false
+                                        },
+               "local_tests":  [
+
+                               ],
+               "head":  "6976775fd550c4a5ab1115b103460f51d432182b"
+           },
+    "symptoms":  "Extend the existing queue test to verify FIFO ordering for two distinct values."
+}
