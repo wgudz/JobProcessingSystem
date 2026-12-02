@@ -7,7 +7,8 @@ from agentlab.pr_review import (
     validate_pr_issue,
     collect_pr_evidence,
     evaluate_pr_evidence,
-    validate_pr_report
+    validate_pr_report,
+    normalize_pr_report
 )
 
 from pathlib import Path
@@ -845,6 +846,29 @@ class GitCompareTest(unittest.TestCase):
 
         self.assertTrue(
             validate_pr_report(report, evidence, policy)
+        )
+        raw_report = report.replace(
+            '## ', ''
+        ).replace(
+            '- [blocker] `tests/example.cmake`',
+            'blocker tests/example.cmake'
+        )
+
+        normalized = normalize_pr_report(raw_report)
+
+        self.assertEqual(normalized, report)
+
+        self.assertTrue(
+            validate_pr_report(
+                normalized,
+                evidence,
+                policy
+            )
+        )
+
+        self.assertEqual(
+            normalize_pr_report(normalized),
+            normalized
         )
 
         invalid_reports = [

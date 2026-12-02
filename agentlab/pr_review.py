@@ -531,6 +531,70 @@ def build_pr_messages(
         }
     ]
 
+def normalize_pr_report(report):
+
+    if not isinstance(report, str):
+        return ''
+
+    headings = {
+        heading.lower(): heading
+        for heading in (
+            'Facts',
+            'Hypotheses',
+            'Minimal fix',
+            'Test plan',
+            'Risks',
+            'Final result'
+        )
+    }
+
+    lines = []
+    section = None
+
+    for line in report.splitlines():
+
+        heading = re.fullmatch(
+            r'(?:#{1,6}\s+)?(.+)',
+            line.strip()
+        )
+
+        if heading:
+            name = heading.group(1).lower()
+
+            if name in headings:
+                section = headings[name]
+                lines.append('## ' + section)
+                continue
+
+        if section == 'Risks':
+
+            comment = re.fullmatch(
+                r'(?:-\s*)?'
+                r'(?:\[(\w+)\]|(\w+))\s+'
+                r'(?:`([^`]+)`|([^\s`]+))'
+                r'\s+—\s+(.+)',
+                line.strip()
+            )
+
+            if comment:
+
+                bracketed, plain, quoted, path, observation = (
+                    comment.groups()
+                )
+
+                category = bracketed or plain
+
+                if category in PR_COMMENT_CATEGORIES:
+
+                    line = (
+                        f'- [{category}] '
+                        f'`{quoted or path}` — '
+                        f'{observation}'
+                    )
+
+        lines.append(line)
+
+    return '\n'.join(lines)
 def validate_pr_report(
     report: str,
     evidence: list[dict],

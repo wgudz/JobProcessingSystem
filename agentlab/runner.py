@@ -19,7 +19,8 @@ from .pr_review import (
     evaluate_pr_evidence,
     build_pr_messages,
     validate_pr_report,
-    build_pr_fallback_report
+    build_pr_fallback_report,
+    normalize_pr_report
 )
 
 import os
@@ -1077,11 +1078,12 @@ def run_pr_review(
         )
 
     content = response.get('content') or ''
+    normalized_content = normalize_pr_report(content)
 
     if (
         response.get('tool_calls')
         or not validate_pr_report(
-            content,
+            normalized_content,
             evidence,
             policy
         )
