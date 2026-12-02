@@ -7,9 +7,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .tools import TOOL_SCHEMAS, ToolExecutor
+
 from .skill_loader import (
     load_skill,
     load_skill_references
+)
+
+from .pr_review import (
+    validate_pr_issue,
+    collect_pr_evidence,
+    evaluate_pr_evidence,
+    build_pr_messages,
+    validate_pr_report,
+    build_pr_fallback_report
 )
 
 import os
@@ -978,6 +988,136 @@ def build_docs_only_concurrency_report(
         )
     ])
 
+def run_pr_review(
+    workspace,
+    skill_text,
+    provider,
+    issue,
+    allow_exec
+):
+
+    evidence = []
+
+    try:
+        pr = validate_pr_issue(issue)
+
+    except ValueError as exc:
+
+        return make_result(
+            str(exc),
+            evidence,
+            provider,
+            BLOCKED,
+            'invalid_pr_input',
+            0,
+            0
+        )
+
+    executor = ToolExecutor(
+        workspace,
+        allow_exec=allow_exec
+    )
+
+    def call(tool, arguments):
+
+        result = executor.execute(
+            tool,
+            arguments
+        )
+
+        return add_evidence(
+            evidence,
+            tool,
+            arguments,
+            result
+        )
+
+    collect_pr_evidence(
+        pr,
+        call,
+        allow_exec
+    )
+
+    policy = evaluate_pr_evidence(
+        pr,
+        evidence
+    )
+
+    messages = build_pr_messages(
+        skill_text,
+        pr,
+        evidence,
+        policy
+    )
+
+    try:
+
+        response = provider.chat(
+            messages,
+            []
+        )
+
+    except Exception:
+
+        report = build_pr_fallback_report(
+            pr,
+            evidence,
+            policy,
+            'Nie udało się uzyskać odpowiedzi providera.'
+        )
+
+        return make_result(
+            report,
+            evidence,
+            provider,
+            BLOCKED,
+            'provider_unavailable',
+            1,
+            len(evidence)
+        )
+
+    content = response.get('content') or ''
+
+    if (
+        response.get('tool_calls')
+        or not validate_pr_report(
+            content,
+            evidence,
+            policy
+        )
+    ):
+
+        report = build_pr_fallback_report(
+            pr,
+            evidence,
+            policy,
+            'Odpowiedź modelu nie spełnia kontraktu PR review.'
+        )
+
+        result = make_result(
+            report,
+            evidence,
+            provider,
+            BLOCKED,
+            'invalid_pr_report',
+            1,
+            len(evidence)
+        )
+
+        result.rejected_final = content
+
+        return result
+
+    return make_result(
+        content,
+        evidence,
+        provider,
+        COMPLETED,
+        'final_answer',
+        1,
+        len(evidence)
+    )
+
 def run_agent(
     project_root: Path,
     workspace: Path,
@@ -998,6 +1138,15 @@ def run_agent(
         skills_root,
         skill_name
     )
+    if skill_name == 'job-pr-review':
+
+        return run_pr_review(
+            workspace,
+            skill_text,
+            provider,
+            issue,
+            allow_exec
+        )
 
     skill_references = load_skill_references(
         skills_root,

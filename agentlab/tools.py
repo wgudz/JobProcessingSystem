@@ -86,6 +86,20 @@ TOOLS = [
             }
         }
     ),
+        (
+        'git_compare',
+        'Compare two local commits and list changed files.',
+        {
+            'base': {
+                'type': 'string',
+                'description': 'Full 40-character base commit SHA.'
+            },
+            'head': {
+                'type': 'string',
+                'description': 'Full 40-character head commit SHA.'
+            }
+        }
+    ),
     (
         'git_log',
         'Inspect recent local commit summaries.',
@@ -143,6 +157,8 @@ TOOL_SCHEMAS = [
                     if name == 'search_code'
                     else {'required': ['commit']}
                     if name == 'git_show'
+                    else {'required': ['base', 'head']}
+                    if name == 'git_compare'
                     else {'required': ['tests']}
                     if name == 'run_selected_tests' 
                     else {}
@@ -793,7 +809,184 @@ class ToolExecutor:
             ),
             truncated=diff['truncated']
         )
+    def git_compare(self, arguments: dict) -> dict[str, Any]:
+        start = time.perf_counter()
 
+        base = arguments.get('base')
+        head = arguments.get('head')
+
+        def invalid(message):
+            return make_tool_result(
+                'git_compare',
+                arguments,
+                'INVALID_ARGUMENTS',
+                error=message
+            )
+
+        def run(args):
+            return self.run_cmd(
+                ['git', *args],
+                20,
+                'git_compare',
+                arguments
+            )
+
+        if set(arguments) != {'base', 'head'}:
+            return invalid('Expected base and head arguments')
+
+        for commit in (base, head):
+            if (
+                not isinstance(commit, str)
+                or not COMMIT_RE.fullmatch(commit)
+            ):
+                return invalid(
+                    'Both commits must be full 40-character SHAs'
+                )
+
+            result = run([
+                'cat-file',
+                '-t',
+                commit
+            ])
+
+            if (
+                result['status'] != 'OK'
+                or result['stdout'].strip() != 'commit'
+            ):
+                return invalid('Unknown or invalid commit')
+
+        base = base.lower()
+        head = head.lower()
+
+        if base == head:
+            return invalid('Base and head must differ')
+
+        ancestor = run([
+            'merge-base',
+            '--is-ancestor',
+            base,
+            head
+        ])
+
+        if ancestor['exit_code'] != 0:
+            return invalid(
+                'Base must be an ancestor of head'
+            )
+
+        ancestor = run([
+            'merge-base',
+            '--is-ancestor',
+            head,
+            'HEAD'
+        ])
+
+        if ancestor['exit_code'] != 0:
+            return invalid(
+                'Head is outside current HEAD history'
+            )
+
+        paths = list(dict.fromkeys([
+            *GIT_PATHS,
+            'README.md',
+            'docs',
+            'Jenkinsfile.ai'
+        ]))
+
+        common = [
+            'diff',
+            '--no-ext-diff',
+            '--no-textconv',
+            '--no-renames',
+            '--ignore-submodules=none'
+        ]
+
+        all_files = run([
+            *common,
+            '--name-only',
+            '-z',
+            base,
+            head,
+            '--'
+        ])
+
+        if all_files['status'] != 'OK':
+            return all_files
+
+        scoped_files = run([
+            *common,
+            '--name-only',
+            '-z',
+            base,
+            head,
+            '--',
+            *paths
+        ])
+
+        if scoped_files['status'] != 'OK':
+            return scoped_files
+
+        diff = run([
+            *common,
+            base,
+            head,
+            '--',
+            *paths
+        ])
+
+        if diff['status'] != 'OK':
+            return diff
+
+        changed_files = [
+            path
+            for path in all_files['stdout'].split('\0')
+            if path
+        ]
+
+        reviewed_files = [
+            path
+            for path in scoped_files['stdout'].split('\0')
+            if path
+        ]
+
+        omitted_files = [
+            path
+            for path in changed_files
+            if path not in reviewed_files
+        ]
+
+        truncated = any(
+            result['truncated']
+            for result in (
+                all_files,
+                scoped_files,
+                diff
+            )
+        )
+
+        data = {
+            'base': base,
+            'head': head,
+            'changed_files': changed_files,
+            'reviewed_files': reviewed_files,
+            'omitted_files': omitted_files,
+            'scope': paths,
+            'diff': diff['stdout']
+        }
+
+        return make_tool_result(
+            'git_compare',
+            arguments,
+            'OK',
+            exit_code=0,
+            stdout=json.dumps(
+                data,
+                ensure_ascii=False
+            ),
+            duration_ms=int(
+                (time.perf_counter() - start) * 1000
+            ),
+            truncated=truncated
+        )
     def detect_build_config(self):
         build = self.workspace / 'build'
         cache = build / 'CMakeCache.txt'
@@ -1159,6 +1352,8 @@ class ToolExecutor:
 
             if name == 'git_show':
                 return self.git_show(args)
+            if name == 'git_compare':
+                return self.git_compare(args)
 
             if name == 'git_diff':
                 paths = [
