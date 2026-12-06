@@ -9,8 +9,10 @@ from pathlib import Path
 from .tools import TOOL_SCHEMAS, ToolExecutor
 
 from .skill_loader import (
-    load_skill,
-    load_skill_references
+    SkillBundle,
+    load_skill_bundle,
+    format_reference_context,
+    REFERENCE_POLICY
 )
 
 from .pr_review import (
@@ -120,6 +122,9 @@ class AgentResult:
     )
 
     rejected_final: str = ''
+    skill_metadata: dict = field(
+        default_factory=dict
+    )
 
 def get_verification_status(
     evidence: list[dict]
@@ -994,7 +999,8 @@ def run_pr_review(
     skill_text,
     provider,
     issue,
-    allow_exec
+    allow_exec,
+    reference_context=''
 ):
 
     evidence = []
@@ -1050,6 +1056,11 @@ def run_pr_review(
         evidence,
         policy
     )
+    messages[0]['content'] += (
+        '\n\n' + REFERENCE_POLICY
+    )
+
+    messages[-1]['content'] += reference_context
 
     try:
 
@@ -1131,29 +1142,55 @@ def run_agent(
     max_steps=14
 ) -> AgentResult:
 
-    skills_root = (
-        project_root
-        / 'skills'
-    )
-
-    skill_text = load_skill(
-        skills_root,
+    bundle = load_skill_bundle(
+        project_root / 'skills',
         skill_name
     )
-    if skill_name == 'job-pr-review':
 
+    result = _run_agent(
+        project_root=project_root,
+        workspace=workspace,
+        skill_name=skill_name,
+        provider=provider,
+        issue_id=issue_id,
+        issue=issue,
+        allow_exec=allow_exec,
+        max_steps=max_steps,
+        bundle=bundle
+    )
+
+    result.skill_metadata = bundle.metadata()
+
+    return result
+
+def _run_agent(
+    project_root: Path,
+    workspace: Path,
+    skill_name: str,
+    provider,
+    issue_id=None,
+    issue=None,
+    allow_exec=False,
+    max_steps=14,
+    *,
+    bundle: SkillBundle
+) -> AgentResult:
+
+    skill_text = bundle.instructions
+
+    reference_context = format_reference_context(
+        bundle
+    )
+    if skill_name == 'job-pr-review':
         return run_pr_review(
             workspace,
             skill_text,
             provider,
             issue,
-            allow_exec
+            allow_exec,
+            reference_context=reference_context
         )
 
-    skill_references = load_skill_references(
-        skills_root,
-        skill_name
-    )
 
     test_map = json.loads(
         (
@@ -1233,10 +1270,7 @@ def run_agent(
         },
         {
             'role': 'system',
-            'content': (
-                'Skill reference materials:\n\n'
-                + skill_references
-            )
+            'content': REFERENCE_POLICY
         },
         {
             'role': 'user',
@@ -1281,6 +1315,7 @@ def run_agent(
             )
         }
     ]
+    messages[-1]['content'] += reference_context
 
     evidence = []
 
@@ -2098,6 +2133,7 @@ def save_evidence_journal(
             'allow_exec': allow_exec,
             'program_version': PROGRAM_VERSION
         },
+        'skill_metadata': result.skill_metadata,
         'evidence': []
     }
 
@@ -2354,6 +2390,8 @@ def build_report_data(
             }
             for event in result.events
         ],
+
+        'skill_metadata': result.skill_metadata,
     }
 
 def validate_machine_report(
@@ -2400,7 +2438,77 @@ def validate_machine_report(
         return False
 
     return True
-    
+
+def format_skill_metadata_lines(metadata: dict) -> list[str]:
+
+    if not metadata:
+        return [
+            '- Skill metadata: unavailable'
+        ]
+
+    lines = [
+        '- Skill version: `' + metadata['version'] + '`',
+        '- Skill SHA256: `'
+        + metadata['instructions_sha256'] + '`',
+        '',
+        '### Skill reference materials',
+        '',
+        '- Reference documents: '
+        + str(metadata['reference_count'])
+        + '/'
+        + str(metadata['limits']['max_documents']),
+
+        '- Reference bytes: '
+        + str(metadata['reference_bytes'])
+        + '/'
+        + str(metadata['limits']['max_bytes']),
+        '',
+        '**Loaded references:**',
+        ''
+    ]
+
+    for document in metadata['references_loaded']:
+
+        lines.append(
+            '- `' + document['path'] + '`'
+            + ' (' + str(document['size_bytes']) + ' bytes)'
+            + ' | SHA256: `' + document['sha256'] + '`'
+        )
+
+    if not metadata['references_loaded']:
+        lines.append('- None')
+
+    lines.extend([
+        '',
+        '**Skipped references:**',
+        ''
+    ])
+
+    for document in metadata['references_skipped']:
+
+        lines.append(
+            '- `' + document['path'] + '`'
+            + ' — ' + document['reason']
+        )
+
+    if not metadata['references_skipped']:
+        lines.append('- None')
+
+    limits_reached = metadata['limits_reached']
+
+    lines.extend([
+        '',
+        '- Limits reached: '
+        + (
+            ', '.join(limits_reached)
+            if limits_reached
+            else 'None'
+        ),
+        ''
+    ])
+
+    return lines
+
 def save_report(
     result: AgentResult,
     output: Path,
@@ -2449,6 +2557,9 @@ def save_report(
         '- Model: `' + result.model + '`',
         '- Repository HEAD: `' + data['repo_head'] + '`',
         '- Skill: `' + skill_name + '`',
+        *format_skill_metadata_lines(
+            result.skill_metadata
+        ),
         '',
 
         '## Verification scope',

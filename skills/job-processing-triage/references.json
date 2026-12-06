@@ -1,0 +1,7 @@
+{
+    "version": "1.0",
+    "references": [
+        "references/architecture.md",
+        "references/triage.md"
+    ]
+}

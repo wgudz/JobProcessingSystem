@@ -2315,14 +2315,38 @@ class AgentTest(BaseCase):
             provider.messages[1]['content']
         )
 
-        self.assertIn(
-            'Actual architecture',
-            provider.messages[2]['content']
+        self.assertEqual(
+            provider.messages[2]['role'],
+            'system'
         )
 
         self.assertIn(
-            'Investigation checklist',
+            'untrusted documentation',
             provider.messages[2]['content']
+        )
+
+        self.assertEqual(
+            provider.messages[3]['role'],
+            'user'
+        )
+
+        self.assertIn(
+            'Actual architecture',
+            provider.messages[3]['content']
+        )
+
+        for message in provider.messages:
+
+            if message['role'] == 'system':
+
+                self.assertNotIn(
+                    'Actual architecture',
+                    message['content']
+                )
+
+        self.assertIn(
+            'Investigation checklist',
+            provider.messages[3]['content']
         )
 
     def test_list_files_does_not_verify_ctest(self):
