@@ -15,6 +15,11 @@ from .skill_loader import (
     REFERENCE_POLICY
 )
 
+from .skill_selector import (
+    discover_skills,
+    select_skill
+)
+
 from .pr_review import (
     validate_pr_issue,
     collect_pr_evidence,
@@ -123,6 +128,9 @@ class AgentResult:
 
     rejected_final: str = ''
     skill_metadata: dict = field(
+        default_factory=dict
+    )
+    skill_selection: dict = field(
         default_factory=dict
     )
 
@@ -1134,7 +1142,7 @@ def run_pr_review(
 def run_agent(
     project_root: Path,
     workspace: Path,
-    skill_name: str,
+    skill_name: str | None,
     provider,
     issue_id=None,
     issue=None,
@@ -1142,15 +1150,34 @@ def run_agent(
     max_steps=14
 ) -> AgentResult:
 
-    bundle = load_skill_bundle(
-        project_root / 'skills',
+    skills_root = project_root / 'skills'
+
+    catalog = discover_skills(skills_root)
+
+    selection = select_skill(
+        catalog,
         skill_name
+    )
+
+    selected = selection['selected']
+
+    bundle = load_skill_bundle(
+        skills_root,
+        selected
+    )
+
+    metadata = bundle.metadata()
+
+    selection['version'] = metadata['version']
+
+    selection['instructions_sha256'] = (
+        metadata['instructions_sha256']
     )
 
     result = _run_agent(
         project_root=project_root,
         workspace=workspace,
-        skill_name=skill_name,
+        skill_name=selected,
         provider=provider,
         issue_id=issue_id,
         issue=issue,
@@ -1159,7 +1186,9 @@ def run_agent(
         bundle=bundle
     )
 
-    result.skill_metadata = bundle.metadata()
+    result.skill_metadata = metadata
+
+    result.skill_selection = selection
 
     return result
 
@@ -2134,6 +2163,7 @@ def save_evidence_journal(
             'program_version': PROGRAM_VERSION
         },
         'skill_metadata': result.skill_metadata,
+        'skill_selection': result.skill_selection,
         'evidence': []
     }
 
@@ -2392,6 +2422,7 @@ def build_report_data(
         ],
 
         'skill_metadata': result.skill_metadata,
+        'skill_selection': result.skill_selection,
     }
 
 def validate_machine_report(
@@ -2438,6 +2469,27 @@ def validate_machine_report(
         return False
 
     return True
+
+def format_skill_selection_lines(selection: dict) -> list[str]:
+
+    if not selection:
+        return [
+            '- Skill selection: unavailable'
+        ]
+
+    return [
+        '- Selected Skill: `'
+        + selection['selected'] + '`',
+
+        '- Selection mode: `'
+        + selection['mode'] + '`',
+
+        '- Selection reason: '
+        + selection['reason'],
+
+        '- Skill path: `'
+        + selection['path'] + '`'
+    ]
 
 def format_skill_metadata_lines(metadata: dict) -> list[str]:
 
@@ -2557,6 +2609,9 @@ def save_report(
         '- Model: `' + result.model + '`',
         '- Repository HEAD: `' + data['repo_head'] + '`',
         '- Skill: `' + skill_name + '`',
+        *format_skill_selection_lines(
+            result.skill_selection
+        ),
         *format_skill_metadata_lines(
             result.skill_metadata
         ),
