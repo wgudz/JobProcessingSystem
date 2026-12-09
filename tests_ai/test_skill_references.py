@@ -641,6 +641,33 @@ class SkillReferencesTest(unittest.TestCase):
 
         metadata = result.skill_metadata
 
+        selection = result.skill_selection
+
+        self.assertEqual(
+            selection['selected'],
+            'example-skill'
+        )
+
+        self.assertEqual(
+            selection['mode'],
+            'manual'
+        )
+
+        self.assertEqual(
+            selection['path'],
+            'skills/example-skill/SKILL.md'
+        )
+
+        self.assertEqual(
+            selection['version'],
+            metadata['version']
+        )
+
+        self.assertEqual(
+            selection['instructions_sha256'],
+            metadata['instructions_sha256']
+        )
+
         system_context = '\n'.join(
             message['content']
             for message in provider.messages
@@ -736,6 +763,11 @@ class SkillReferencesTest(unittest.TestCase):
                 metadata
             )
 
+            self.assertEqual(
+                data['skill_selection'],
+                selection
+            )
+
         text = markdown.read_text(
             encoding='utf-8'
         )
@@ -751,6 +783,16 @@ class SkillReferencesTest(unittest.TestCase):
 
         self.assertNotIn(
             'REFERENCE_CONTENT_MARKER',
+            text
+        )
+
+        self.assertIn(
+            'Selection mode: `manual`',
+            text
+        )
+
+        self.assertIn(
+            'Skill path: `skills/example-skill/SKILL.md`',
             text
         )
 

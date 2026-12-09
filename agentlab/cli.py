@@ -12,6 +12,12 @@ from .runner import (
     validate_report_path
 )
 
+from .skill_selector import (
+    discover_skills,
+    select_skill,
+    suggest_skills
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 def load_issue(path: Path) -> dict:
@@ -82,7 +88,25 @@ def main(argv=None) -> int:
     p.add_argument('--provider', choices=('mock', 'ollama'), default='mock')
     p.add_argument('--model', default='qwen3:4b')
     p.add_argument('--workspace', type=Path, default=ROOT)
-    p.add_argument('--skill', default='job-processing-triage')
+    p.add_argument(
+        '--skill',
+        default=None,
+        help='Explicit Skill selection'
+    )
+
+    skill_mode = p.add_mutually_exclusive_group()
+
+    skill_mode.add_argument(
+        '--list-skills',
+        action='store_true',
+        help='List verified Skills and descriptions'
+    )
+
+    skill_mode.add_argument(
+        '--suggest-skill',
+        action='store_true',
+        help='Suggest Skills without running the agent'
+    )
 
     p.add_argument(
         '--issue-id',
@@ -110,13 +134,37 @@ def main(argv=None) -> int:
     )
     args = p.parse_args(argv)
 
+    if args.list_skills:
+
+        try:
+            catalog = discover_skills(
+                ROOT / 'skills'
+            )
+
+            print('Available Skills:')
+
+            for info in catalog.skills.values():
+
+                print(f'\n{info.name}')
+                print(f'  {info.description}')
+
+            if catalog.rejected:
+
+                print('\nRejected Skills:')
+
+                for name, reason in catalog.rejected.items():
+                    print(f'  {name}: {reason}')
+
+            return 0
+
+        except (OSError, ValueError, RuntimeError) as exc:
+            p.exit(2, f'ERROR: {exc}\n')
+
     if bool(args.issue_id) != bool(args.issue_file):
         p.error('--issue-id and --issue-file must be used together')
 
     if not 1 <= args.max_steps <= 30:
         p.error('--max-steps must be between 1 and 30')
-
-    provider = MockProvider() if args.provider == 'mock' else OllamaProvider(args.model)
 
     try:
         workspace = args.workspace.resolve()
@@ -143,6 +191,42 @@ def main(argv=None) -> int:
             issue_path = resolve_issue_path(args.workspace, args.issue_file)
             issue = validate_issue(load_issue(issue_path))
 
+        if args.suggest_skill:
+
+            catalog = discover_skills(
+                ROOT / 'skills'
+            )
+
+            suggestion = suggest_skills(
+                catalog,
+                issue
+            )
+
+            if args.skill is not None:
+
+                suggestion['manual_selection'] = (
+                    select_skill(
+                        catalog,
+                        args.skill
+                    )
+                )
+
+            print(
+                json.dumps(
+                    suggestion,
+                    ensure_ascii=False,
+                    indent=2
+                )
+            )
+
+            return 0
+
+        provider = (
+            MockProvider()
+            if args.provider == 'mock'
+            else OllamaProvider(args.model)
+        )
+
         result = run_agent(
             ROOT,
             workspace,
@@ -154,6 +238,8 @@ def main(argv=None) -> int:
             max_steps=args.max_steps
         )
 
+        selected_skill = result.skill_selection['selected']
+
         evidence_path = (
             workspace
             / 'reports'
@@ -164,7 +250,7 @@ def main(argv=None) -> int:
             result,
             evidence_path,
             workspace,
-            args.skill,
+            selected_skill,
             args.allow_exec
         )
 
@@ -172,7 +258,7 @@ def main(argv=None) -> int:
             result,
             report_path,
             workspace,
-            args.skill,
+            selected_skill,
             args.issue_id
         )
 
@@ -181,7 +267,7 @@ def main(argv=None) -> int:
                 result,
                 output_json_path,
                 workspace,
-                args.skill,
+                selected_skill,
                 issue_id=args.issue_id
             )
         
@@ -189,6 +275,17 @@ def main(argv=None) -> int:
         p.exit(2, f'ERROR: {exc}\n')
 
     print(f'Provider: {args.provider}; model: {args.model if args.provider == "ollama" else "none (mock)"}')
+    print(f'Skill: {selected_skill}')
+
+    print(
+        'Skill selection: '
+        + result.skill_selection['mode']
+    )
+
+    print(
+        'Selection reason: '
+        + result.skill_selection['reason']
+    )
     print(f'Status: {result.status}')
     print(f'Reason: {result.termination_reason}')
     print(f'Steps: {result.steps}')
