@@ -96,3 +96,23 @@ połączenia. Błędy 4xx oraz błędna struktura odpowiedzi nie są ponawiane.
 
 Komunikaty błędów są krótkie i nie zawierają treści wiadomości,
 plików ani pełnej odpowiedzi modelu.
+
+## Regresja jakości po zmianie Skilla
+
+Każda zmiana instrukcji w katalogu skills/ wymaga
+porównania zachowania agenta przed zmianą i po niej.
+
+1. Przygotuj stałe zgłoszenia i kontrolowane środowisko.
+2. Wykonaj baseline dla MOCK i Ollama.
+3. Zmień instrukcję Skilla.
+4. Powtórz eksperyment przy identycznej wersji modelu,
+   stanie repozytorium i konfiguracji narzędzi.
+5. Porównaj wymagane sekcje, cytowania i nazwy narzędzi.
+6. Ręcznie sprawdź zgodność twierdzeń z dowodami.
+7. Dołącz raport porównawczy do PR.
+
+Brak odpowiedzi nie oznacza zera błędnych twierdzeń.
+MOCK nie zastępuje testu jakości rzeczywistego modelu.
+Zmianę zwiększającą liczbę niepopartych twierdzeń
+należy odrzucić. Niepełne porównanie nie uprawnia
+do zatwierdzenia zmiany.

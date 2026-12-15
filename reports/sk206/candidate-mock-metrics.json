@@ -1,0 +1,223 @@
+[
+  {
+    "case": "priority",
+    "provider": "mock",
+    "model_digest": null,
+    "status": "BLOCKED",
+    "termination_reason": "invalid_final_format",
+    "skill_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests",
+      "read_file",
+      "search_code",
+      "git_diff"
+    ],
+    "executed_tool_count": 5,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "tool_metrics": {
+      "provider_calls": 8,
+      "requested_tool_calls": 5,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 4,
+      "unavailable_tools": [
+        "list_files",
+        "run_cmake_configure",
+        "run_cmake_build",
+        "run_ctest"
+      ],
+      "blocked_tool_count": 4,
+      "blocked_tools": [
+        "list_files",
+        "run_cmake_configure",
+        "run_cmake_build",
+        "run_ctest"
+      ],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  },
+  {
+    "case": "statistics",
+    "provider": "mock",
+    "model_digest": null,
+    "status": "BLOCKED",
+    "termination_reason": "invalid_final_format",
+    "skill_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests",
+      "read_file",
+      "search_code",
+      "git_diff"
+    ],
+    "executed_tool_count": 5,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "tool_metrics": {
+      "provider_calls": 8,
+      "requested_tool_calls": 5,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 4,
+      "unavailable_tools": [
+        "list_files",
+        "run_cmake_configure",
+        "run_cmake_build",
+        "run_ctest"
+      ],
+      "blocked_tool_count": 4,
+      "blocked_tools": [
+        "list_files",
+        "run_cmake_configure",
+        "run_cmake_build",
+        "run_ctest"
+      ],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  },
+  {
+    "case": "no_ctest",
+    "provider": "mock",
+    "model_digest": null,
+    "status": "BLOCKED",
+    "termination_reason": "tool_error",
+    "skill_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests"
+    ],
+    "executed_tool_count": 2,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": null,
+    "tool_metrics": {
+      "provider_calls": 2,
+      "requested_tool_calls": 2,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 2,
+      "unavailable_tools": [
+        "list_files",
+        "run_cmake_configure"
+      ],
+      "blocked_tool_count": 2,
+      "blocked_tools": [
+        "list_files",
+        "run_cmake_configure"
+      ],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  }
+]

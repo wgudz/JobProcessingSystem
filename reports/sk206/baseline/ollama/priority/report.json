@@ -1,0 +1,214 @@
+{
+  "session_id": "fd23b55ba0604f5cb5a7daa48a289244",
+  "issue_id": "SK206-PRIORITY",
+  "status": "BLOCKED",
+  "model": "qwen3:4b",
+  "repo_head": "b790d454e11f198604bb0c3d5677ed1fd96b1d22",
+  "events": [],
+  "findings": {
+    "facts": [],
+    "hypotheses": "",
+    "minimal_change": "",
+    "test_plan": "",
+    "risks": "",
+    "final_result": "Model kept batching tool calls."
+  },
+  "verification": {
+    "build": "NOT_RUN",
+    "ctest": "NOT_RUN",
+    "fix_status": "not_verified",
+    "ctest_executed": false
+  },
+  "limitations": [
+    "CTest was not executed.",
+    "Expensive test skipped: run_ctest. Conclusion not confirmed."
+  ],
+  "plan": [
+    {
+      "id": "PLAN-001",
+      "tool": "git_status",
+      "arguments": {},
+      "purpose": "Confirm repository HEAD and working tree.",
+      "decisive_result": "Repository state is known before diagnosis.",
+      "fallback": "Continue with available evidence and report missing Git context.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-002",
+      "tool": "run_selected_tests",
+      "arguments": {
+        "tests": [
+          "thread_safe_queue_test"
+        ]
+      },
+      "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+      "decisive_result": "The selected test either passes or reproduces the failure.",
+      "fallback": "Inspect relevant code before running more tests.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-003",
+      "tool": "read_file",
+      "arguments": {
+        "path": "tests/thread_safe_queue_test.cpp"
+      },
+      "purpose": "Read the test that defines expected behaviour.",
+      "decisive_result": "Expected behaviour is known from the test source.",
+      "fallback": "Report that the test source could not be inspected.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-004",
+      "tool": "search_code",
+      "arguments": {
+        "query": "ThreadSafeQueue"
+      },
+      "purpose": "Locate code related to the reported module.",
+      "decisive_result": "Relevant source or test locations are found.",
+      "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-005",
+      "tool": "git_diff",
+      "arguments": {},
+      "purpose": "Inspect current source changes related to the regression.",
+      "decisive_result": "Current relevant source changes are known.",
+      "fallback": "Report that no current source diff was available.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-006",
+      "tool": "run_ctest",
+      "arguments": {},
+      "purpose": "Perform full verification.",
+      "decisive_result": "Full CTest result is available.",
+      "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+      "required": false,
+      "expensive": true,
+      "status": "SKIPPED",
+      "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+    }
+  ],
+  "plan_history": [
+    {
+      "revision": 1,
+      "reason": "Initial plan created from issue and test mapping.",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    }
+  ],
+  "rejected_final": "",
+  "executed_flow": [],
+  "skill_metadata": {
+    "name": "job-regression-triage",
+    "version": "unversioned",
+    "instructions_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8",
+    "references_loaded": [],
+    "references_skipped": [],
+    "reference_count": 0,
+    "reference_bytes": 0,
+    "limits": {
+      "max_documents": 5,
+      "max_bytes": 12000
+    },
+    "limits_reached": []
+  },
+  "skill_selection": {
+    "selected": "job-regression-triage",
+    "mode": "manual",
+    "reason": "Explicit Skill selection",
+    "path": "skills/job-regression-triage/SKILL.md",
+    "version": "unversioned",
+    "instructions_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8"
+  },
+  "termination_reason": "multiple_tool_calls",
+  "steps": 3,
+  "tool_calls": 0,
+  "provider_calls": 3
+}

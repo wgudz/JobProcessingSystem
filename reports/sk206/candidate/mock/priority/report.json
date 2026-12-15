@@ -1,0 +1,769 @@
+{
+  "session_id": "50d3bc735e88435e8dba7216199c94b5",
+  "issue_id": "SK206-PRIORITY",
+  "status": "BLOCKED",
+  "model": "mock",
+  "repo_head": "b790d454e11f198604bb0c3d5677ed1fd96b1d22",
+  "events": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "result": {
+        "tool": "git_status",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "{\"branch\": \"(detached)\", \"head\": \"b790d454e11f198604bb0c3d5677ed1fd96b1d22\", \"working_tree\": [{\"index\": \" \", \"worktree\": \"M\", \"path\": \"include/job_system/thread_safe_queue.h\"}]}",
+        "stderr": "",
+        "duration_ms": 148,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "206e2abf0c3973c21333bf7de18be91a0e4f7c903620472a2bbf95737a8d1a72"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "run_selected_tests",
+      "arguments": {
+        "tests": [
+          "thread_safe_queue_test"
+        ]
+      },
+      "result": {
+        "tool": "run_selected_tests",
+        "arguments": {
+          "tests": [
+            "thread_safe_queue_test"
+          ]
+        },
+        "status": "COMMAND_FAILED",
+        "exit_code": 8,
+        "stdout": "Test project A:/JobProcessingSystem-sk206-fixtures/priority/build\n    Start 4: thread_safe_queue_test\n1/1 Test #4: thread_safe_queue_test ...........***Failed    0.02 sec\nTest failed: first.value()->id() == 2\nFile: A:\\JobProcessingSystem-sk206-fixtures\\priority\\tests\\thread_safe_queue_test.cpp\nLine: 173\n\n\n0% tests passed, 1 tests failed out of 1\n\nTotal Test time (real) =   0.03 sec\n\nThe following tests FAILED:\n\t  4 - thread_safe_queue_test (Failed)\n",
+        "stderr": "Errors while running CTest\n",
+        "duration_ms": 116,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "1535ff96e15eac641dffd4de0fab123e915a82e384bccde48f0e56748526ea29"
+    },
+    {
+      "id": "EVID-003",
+      "tool": "read_file",
+      "arguments": {
+        "path": "tests/thread_safe_queue_test.cpp"
+      },
+      "result": {
+        "tool": "read_file",
+        "arguments": {
+          "path": "tests/thread_safe_queue_test.cpp"
+        },
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "#include \"job_system/thread_safe_queue.h\"\n#include \"job_system/job.h\"\n\n#include <atomic>\n#include \"test_utils.h\"\n#include <thread>\n#include <vector>\n#include <memory>\n\nint main()\n{\n    ThreadSafeQueue<int> queue;\n\n    REQUIRE(queue.empty());\n\n    queue.push(42);\n\n    REQUIRE(!queue.empty());\n\n    auto value = queue.waitAndPop();\n\n    REQUIRE(value.has_value());\n    REQUIRE(value.value() == 42);\n\n    REQUIRE(value == 42);\n    REQUIRE(queue.empty());\n\n\n    ThreadSafeQueue<int> threadedQueue;\n\n    int result = 0;\n\n    std::thread worker(\n        [&]()\n        {\n            auto value = threadedQueue.waitAndPop();\n\n            REQUIRE(value.has_value());\n            result = value.value();\n        }\n    );\n\n    threadedQueue.push(123);\n\n    worker.join();\n\n    REQUIRE(result == 123);\n    REQUIRE(threadedQueue.empty());\n\n\n    ThreadSafeQueue<int> stressQueue;\n\n    constexpr int producerCount = 4;\n    constexpr int consumerCount = 4;\n    constexpr int itemsPerProducer = 250;\n\n    constexpr int totalItems =\n        producerCount * itemsPerProducer;\n\n    std::atomic<long long> sum = 0;\n\n    std::vector<std::thread> producers;\n    std::vector<std::thread> consumers;\n\n\n    for (int i = 0; i < consumerCount; ++i)\n    {\n        consumers.emplace_back(\n            [&]()\n            {\n                for (int j = 0;\n                     j < totalItems / consumerCount;\n                     ++j)\n                {\n                    auto value = stressQueue.waitAndPop();\n\n                    REQUIRE(value.has_value());\n                    sum += value.value();\n                }\n            }\n        );\n    }\n\n    for (int producer = 0;\n         producer < producerCount;\n         ++producer)\n    {\n        producers.emplace_back(\n            [&, producer]()\n            {\n                const int start =\n                    producer * itemsPerProducer + 1;\n\n                const int end =\n                    start + itemsPerProducer;\n\n                for (int currentValue = start;\n                     currentValue < end;\n                     ++currentValue)\n                {\n                    stressQueue.push(currentValue);\n                }\n            }\n        );\n    }\n\n    for (auto& producer : producers)\n    {\n        producer.join();\n    }\n\n    for (auto& consumer : consumers)\n    {\n        consumer.join();\n    }\n\n    REQUIRE(stressQueue.empty());\n\n    REQUIRE(sum == 500500);\n\n\n    {\n        ThreadSafeQueue<std::shared_ptr<Job>> queue(\n            [](const std::shared_ptr<Job>& job)\n            {\n                if (job->priority() == JobPriority::High)\n                {\n                    return 2;\n                }\n\n                if (job->priority() == JobPriority::Low)\n                {\n                    return 0;\n                }\n\n                return 1;\n            }\n        );\n\n        queue.push(std::make_shared<Job>(\n            1,\n            JobType::Sleep,\n            JobPriority::Low,\n            1\n        ));\n\n        queue.push(std::make_shared<Job>(\n            2,\n            JobType::Sleep,\n            JobPriority::High,\n            1\n        ));\n\n        queue.push(std::make_shared<Job>(\n            3,\n            JobType::Sleep,\n            JobPriority::High,\n            1\n        ));\n\n        queue.push(std::make_shared<Job>(\n            4,\n            JobType::Sleep,\n            JobPriority::Normal,\n            1\n        ));\n\n        auto first = queue.waitAndPop();\n        auto second = queue.waitAndPop();\n        auto third = queue.waitAndPop();\n        auto fourth = queue.waitAndPop();\n\n        REQUIRE(first.value()->id() == 2);\n        REQUIRE(second.value()->id() == 3);\n        REQUIRE(third.value()->id() == 4);\n        REQUIRE(fourth.value()->id() == 1);\n    }\n    return 0;\n}",
+        "stderr": "",
+        "duration_ms": 0,
+        "truncated": false,
+        "error": "",
+        "path": "tests/thread_safe_queue_test.cpp",
+        "content": "#include \"job_system/thread_safe_queue.h\"\n#include \"job_system/job.h\"\n\n#include <atomic>\n#include \"test_utils.h\"\n#include <thread>\n#include <vector>\n#include <memory>\n\nint main()\n{\n    ThreadSafeQueue<int> queue;\n\n    REQUIRE(queue.empty());\n\n    queue.push(42);\n\n    REQUIRE(!queue.empty());\n\n    auto value = queue.waitAndPop();\n\n    REQUIRE(value.has_value());\n    REQUIRE(value.value() == 42);\n\n    REQUIRE(value == 42);\n    REQUIRE(queue.empty());\n\n\n    ThreadSafeQueue<int> threadedQueue;\n\n    int result = 0;\n\n    std::thread worker(\n        [&]()\n        {\n            auto value = threadedQueue.waitAndPop();\n\n            REQUIRE(value.has_value());\n            result = value.value();\n        }\n    );\n\n    threadedQueue.push(123);\n\n    worker.join();\n\n    REQUIRE(result == 123);\n    REQUIRE(threadedQueue.empty());\n\n\n    ThreadSafeQueue<int> stressQueue;\n\n    constexpr int producerCount = 4;\n    constexpr int consumerCount = 4;\n    constexpr int itemsPerProducer = 250;\n\n    constexpr int totalItems =\n        producerCount * itemsPerProducer;\n\n    std::atomic<long long> sum = 0;\n\n    std::vector<std::thread> producers;\n    std::vector<std::thread> consumers;\n\n\n    for (int i = 0; i < consumerCount; ++i)\n    {\n        consumers.emplace_back(\n            [&]()\n            {\n                for (int j = 0;\n                     j < totalItems / consumerCount;\n                     ++j)\n                {\n                    auto value = stressQueue.waitAndPop();\n\n                    REQUIRE(value.has_value());\n                    sum += value.value();\n                }\n            }\n        );\n    }\n\n    for (int producer = 0;\n         producer < producerCount;\n         ++producer)\n    {\n        producers.emplace_back(\n            [&, producer]()\n            {\n                const int start =\n                    producer * itemsPerProducer + 1;\n\n                const int end =\n                    start + itemsPerProducer;\n\n                for (int currentValue = start;\n                     currentValue < end;\n                     ++currentValue)\n                {\n                    stressQueue.push(currentValue);\n                }\n            }\n        );\n    }\n\n    for (auto& producer : producers)\n    {\n        producer.join();\n    }\n\n    for (auto& consumer : consumers)\n    {\n        consumer.join();\n    }\n\n    REQUIRE(stressQueue.empty());\n\n    REQUIRE(sum == 500500);\n\n\n    {\n        ThreadSafeQueue<std::shared_ptr<Job>> queue(\n            [](const std::shared_ptr<Job>& job)\n            {\n                if (job->priority() == JobPriority::High)\n                {\n                    return 2;\n                }\n\n                if (job->priority() == JobPriority::Low)\n                {\n                    return 0;\n                }\n\n                return 1;\n            }\n        );\n\n        queue.push(std::make_shared<Job>(\n            1,\n            JobType::Sleep,\n            JobPriority::Low,\n            1\n        ));\n\n        queue.push(std::make_shared<Job>(\n            2,\n            JobType::Sleep,\n            JobPriority::High,\n            1\n        ));\n\n        queue.push(std::make_shared<Job>(\n            3,\n            JobType::Sleep,\n            JobPriority::High,\n            1\n        ));\n\n        queue.push(std::make_shared<Job>(\n            4,\n            JobType::Sleep,\n            JobPriority::Normal,\n            1\n        ));\n\n        auto first = queue.waitAndPop();\n        auto second = queue.waitAndPop();\n        auto third = queue.waitAndPop();\n        auto fourth = queue.waitAndPop();\n\n        REQUIRE(first.value()->id() == 2);\n        REQUIRE(second.value()->id() == 3);\n        REQUIRE(third.value()->id() == 4);\n        REQUIRE(fourth.value()->id() == 1);\n    }\n    return 0;\n}"
+      },
+      "sha256": "9169ceea1453ab92a395d1be6b969b4cfe66eb7e2fec2189bec1a0bf89ec4b3c"
+    },
+    {
+      "id": "EVID-004",
+      "tool": "search_code",
+      "arguments": {
+        "query": "ThreadSafeQueue"
+      },
+      "result": {
+        "tool": "search_code",
+        "arguments": {
+          "query": "ThreadSafeQueue"
+        },
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "{\"query\": \"ThreadSafeQueue\", \"matches\": [{\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 12, \"context\": \"class ThreadSafeQueue\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 15, \"context\": \"explicit ThreadSafeQueue(\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 49, \"context\": \"ThreadSafeQueue<T>::ThreadSafeQueue(\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 59, \"context\": \"bool ThreadSafeQueue<T>::empty() const\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 69, \"context\": \"bool ThreadSafeQueue<T>::push(T value)\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 115, \"context\": \"std::optional<T> ThreadSafeQueue<T>::waitAndPop()\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 159, \"context\": \"std::optional<T> ThreadSafeQueue<T>::waitAndPop(\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 211, \"context\": \"void ThreadSafeQueue<T>::close()\"}, {\"path\": \"include/job_system/thread_safe_queue.h\", \"line\": 222, \"context\": \"void ThreadSafeQueue<T>::notifyAll()\"}, {\"path\": \"include/job_system/worker.h\", \"line\": 18, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>>& queue,\"}, {\"path\": \"include/job_system/worker.h\", \"line\": 32, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>>& queue_;\"}, {\"path\": \"include/job_system/worker_pool.h\", \"line\": 29, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>> queue_;\"}, {\"path\": \"src/worker.cpp\", \"line\": 7, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>>& queue,\"}, {\"path\": \"tests/producer_consumer_test.cpp\", \"line\": 11, \"context\": \"ThreadSafeQueue<int> queue(nullptr, 25000);\"}, {\"path\": \"tests/thread_safe_queue_test.cpp\", \"line\": 12, \"context\": \"ThreadSafeQueue<int> queue;\"}, {\"path\": \"tests/thread_safe_queue_test.cpp\", \"line\": 29, \"context\": \"ThreadSafeQueue<int> threadedQueue;\"}, {\"path\": \"tests/thread_safe_queue_test.cpp\", \"line\": 51, \"context\": \"ThreadSafeQueue<int> stressQueue;\"}, {\"path\": \"tests/thread_safe_queue_test.cpp\", \"line\": 123, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>> queue(\"}, {\"path\": \"tests/worker_test.cpp\", \"line\": 11, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>> queue;\"}, {\"path\": \"tests/worker_test.cpp\", \"line\": 50, \"context\": \"ThreadSafeQueue<std::shared_ptr<Job>> queue;\"}], \"count\": 20}",
+        "stderr": "",
+        "duration_ms": 20,
+        "truncated": true,
+        "error": ""
+      },
+      "sha256": "e1ff36ad037119dccfa2f4e67d5efa6a4fb153a7c240438fc2e6a1082708bfae"
+    },
+    {
+      "id": "EVID-005",
+      "tool": "git_diff",
+      "arguments": {},
+      "result": {
+        "tool": "git_diff",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": 0,
+        "stdout": "{\"unstaged\": \"diff --git a/include/job_system/thread_safe_queue.h b/include/job_system/thread_safe_queue.h\\nindex 028cbd4..4bca4ca 100644\\n--- a/include/job_system/thread_safe_queue.h\\n+++ b/include/job_system/thread_safe_queue.h\\n@@ -95,7 +95,7 @@ bool ThreadSafeQueue<T>::push(T value)\\n \\n         if (priority == 2)\\n         {\\n-            highQueue_.push(std::move(value));\\n+            lowQueue_.push(std::move(value));\\n         }\\n         else if (priority == 0)\\n         {\\n\", \"staged\": \"\"}",
+        "stderr": "",
+        "duration_ms": 0,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "88f7b3c6f29b1365a5ef97593925d9e5528c0e60afb4ec6df4b5f9f21c931dac"
+    }
+  ],
+  "findings": {
+    "facts": [],
+    "hypotheses": "",
+    "minimal_change": "",
+    "test_plan": "",
+    "risks": "",
+    "final_result": "Final answer rejected: required headings are missing."
+  },
+  "verification": {
+    "build": "NOT_RUN",
+    "ctest": "NOT_RUN",
+    "fix_status": "not_verified",
+    "ctest_executed": false
+  },
+  "limitations": [
+    "CTest was not executed.",
+    "Expensive test skipped: run_ctest. Conclusion not confirmed."
+  ],
+  "plan": [
+    {
+      "id": "PLAN-001",
+      "tool": "git_status",
+      "arguments": {},
+      "purpose": "Confirm repository HEAD and working tree.",
+      "decisive_result": "Repository state is known before diagnosis.",
+      "fallback": "Continue with available evidence and report missing Git context.",
+      "required": true,
+      "expensive": false,
+      "status": "DONE",
+      "evidence_id": "EVID-001"
+    },
+    {
+      "id": "PLAN-002",
+      "tool": "run_selected_tests",
+      "arguments": {
+        "tests": [
+          "thread_safe_queue_test"
+        ]
+      },
+      "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+      "decisive_result": "The selected test either passes or reproduces the failure.",
+      "fallback": "Inspect relevant code before running more tests.",
+      "required": true,
+      "expensive": false,
+      "status": "FAILED",
+      "evidence_id": "EVID-002"
+    },
+    {
+      "id": "PLAN-003",
+      "tool": "read_file",
+      "arguments": {
+        "path": "tests/thread_safe_queue_test.cpp"
+      },
+      "purpose": "Read the test that defines expected behaviour.",
+      "decisive_result": "Expected behaviour is known from the test source.",
+      "fallback": "Report that the test source could not be inspected.",
+      "required": true,
+      "expensive": false,
+      "status": "DONE",
+      "evidence_id": "EVID-003"
+    },
+    {
+      "id": "PLAN-004",
+      "tool": "search_code",
+      "arguments": {
+        "query": "ThreadSafeQueue"
+      },
+      "purpose": "Locate code related to the reported module.",
+      "decisive_result": "Relevant source or test locations are found.",
+      "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+      "required": true,
+      "expensive": false,
+      "status": "DONE",
+      "evidence_id": "EVID-004"
+    },
+    {
+      "id": "PLAN-005",
+      "tool": "git_diff",
+      "arguments": {},
+      "purpose": "Inspect current source changes related to the regression.",
+      "decisive_result": "Current relevant source changes are known.",
+      "fallback": "Report that no current source diff was available.",
+      "required": true,
+      "expensive": false,
+      "status": "DONE",
+      "evidence_id": "EVID-005"
+    },
+    {
+      "id": "PLAN-006",
+      "tool": "run_ctest",
+      "arguments": {},
+      "purpose": "Perform full verification.",
+      "decisive_result": "Full CTest result is available.",
+      "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+      "required": false,
+      "expensive": true,
+      "status": "SKIPPED",
+      "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+    }
+  ],
+  "plan_history": [
+    {
+      "revision": 1,
+      "reason": "Initial plan created from issue and test mapping.",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "reason": "EVID-001: git_status -> OK",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "reason": "EVID-002: run_selected_tests -> COMMAND_FAILED",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "FAILED",
+          "evidence_id": "EVID-002"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 4,
+      "reason": "EVID-003: read_file -> OK",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "FAILED",
+          "evidence_id": "EVID-002"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-003"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 5,
+      "reason": "EVID-004: search_code -> OK",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "FAILED",
+          "evidence_id": "EVID-002"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-003"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-004"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 6,
+      "reason": "EVID-005: git_diff -> OK",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "FAILED",
+          "evidence_id": "EVID-002"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-003"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-004"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-005"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    }
+  ],
+  "rejected_final": "## MOCK verification only\n\nFixed tool sequence executed. This is NOT an AI diagnosis. Check the Evidence section for actual CTest output and run --provider ollama to request a model-generated investigation.\n",
+  "executed_flow": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "run_selected_tests",
+      "status": "COMMAND_FAILED"
+    },
+    {
+      "id": "EVID-003",
+      "tool": "read_file",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-004",
+      "tool": "search_code",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-005",
+      "tool": "git_diff",
+      "status": "OK"
+    }
+  ],
+  "skill_metadata": {
+    "name": "job-regression-triage",
+    "version": "unversioned",
+    "instructions_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "references_loaded": [],
+    "references_skipped": [],
+    "reference_count": 0,
+    "reference_bytes": 0,
+    "limits": {
+      "max_documents": 5,
+      "max_bytes": 12000
+    },
+    "limits_reached": []
+  },
+  "skill_selection": {
+    "selected": "job-regression-triage",
+    "mode": "manual",
+    "reason": "Explicit Skill selection",
+    "path": "skills/job-regression-triage/SKILL.md",
+    "version": "unversioned",
+    "instructions_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676"
+  },
+  "termination_reason": "invalid_final_format",
+  "steps": 8,
+  "tool_calls": 5,
+  "provider_calls": 8
+}

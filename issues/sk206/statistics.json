@@ -1,0 +1,8 @@
+{
+    "title": "Incorrect job statistics",
+    "symptoms": "The statistics counters may not match the actual terminal outcomes of processed jobs.",
+    "expected": "Each terminal job outcome updates the corresponding statistics counter exactly once.",
+    "suspected_tests": [
+        "statistics_test"
+    ]
+}

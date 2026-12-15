@@ -1,0 +1,1 @@
+Model kept batching tool calls.

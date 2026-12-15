@@ -1,0 +1,56 @@
+[
+  {
+    "available_tools": [
+      "git_status"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "list_files",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_files",
+          "arguments": {}
+        }
+      }
+    ]
+  },
+  {
+    "available_tools": [
+      "run_selected_tests"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "run_cmake_configure",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "run_cmake_configure",
+          "arguments": {}
+        }
+      }
+    ]
+  }
+]

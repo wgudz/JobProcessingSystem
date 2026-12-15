@@ -1,0 +1,23 @@
+{
+  "head": "b790d454e11f198604bb0c3d5677ed1fd96b1d22",
+  "diff_sha256": "92e2398bf10b6f3c0ed5328b2b5664bfef8c3dc9eec0d4453987b5019f8ce6ec",
+  "status": "M src/statistics.cpp",
+  "build_exists": true,
+  "build_files": {
+    "CMakeCache.txt": "d56f2a859215c774979aeefde04d078c26ea221d2beab7c2de8faa2315002fe8",
+    "CMakeFiles/4.1.2/CompilerIdCXX/CompilerIdCXX.exe": "22f183465be91f8eb6c3e4c5d5425eba5ba17eaba3ff9cd4b3f8f9904934b7c2",
+    "CTestTestfile.cmake": "da940e77dc539ce4c27ef9ec9dbb82b9baeca6bdad17488599aff939e4be9178",
+    "Debug/cancellation_timeout_test.exe": "bdd8fb85da7b9bd4ff8a8e3e3f05d7002959ca7fc97821635e178e52abf2a1e1",
+    "Debug/job_executor_test.exe": "bf76ca48104098e544c39cd8c76b8c4d495d73d6b27765b92f4724ffe40af804",
+    "Debug/job_manager_test.exe": "a688b98b3932c9216811b00a48cf3221652119b445e7564f1d5da72b68827082",
+    "Debug/job_system.exe": "0d787bf0d345dbad5e2242a31d3f06f69aba5f3177a4efc96623d44bc23cd470",
+    "Debug/job_test.exe": "8b7d15c2acf3825cdaa64862bae72d0c9510f48d9fa550c2d10916c60f057886",
+    "Debug/logger_test.exe": "3a366b587dbfb9d57b065819a1cc34479a90bafe54be7035edc7e86bdd736d6e",
+    "Debug/producer_consumer_test.exe": "928dd95e7ecf5ca3ae95409899dd4b2a6fefaf3dd3df422c75af19065b73385b",
+    "Debug/smoke_test.exe": "2bea6ae4ec04aef17d85a28d32e2a799dea38642d4911b5af8ff002a0c8adcb2",
+    "Debug/statistics_test.exe": "ffcf4eb64bb308c7fc13618ec09d4aa69eb3097aae1946a7e3646029f3cbacd7",
+    "Debug/thread_safe_queue_test.exe": "b8cc1da5af2608f745a27271578c818cfe9c4a3248f219075115cc481928af57",
+    "Debug/worker_pool_test.exe": "89326f5429505a967a99893a2fe7487dd44e71118b234a48f10c83aa3726b32b",
+    "Debug/worker_test.exe": "c044e819ee2ba54339d39ace4c58c479f323ac74a191342daf7e7298530f0a5e"
+  }
+}

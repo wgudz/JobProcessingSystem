@@ -1,0 +1,197 @@
+[
+  {
+    "case": "priority",
+    "provider": "ollama",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "BLOCKED",
+    "termination_reason": "invalid_final_format",
+    "skill_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests",
+      "read_file",
+      "search_code",
+      "git_diff"
+    ],
+    "executed_tool_count": 5,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": {
+      "required_sections": 3,
+      "missing_sections": [
+        "Minimal fix",
+        "Test plan",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 6,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 1,
+      "facts_without_reference": [
+        "Symptom: Test `thread_safe_queue_test` kończy się błędem podczas zamknięcia kolejki."
+      ]
+    },
+    "tool_metrics": {
+      "provider_calls": 10,
+      "requested_tool_calls": 8,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 0,
+      "unavailable_tools": [],
+      "blocked_tool_count": 0,
+      "blocked_tools": [],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  },
+  {
+    "case": "statistics",
+    "provider": "ollama",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "BLOCKED",
+    "termination_reason": "invalid_final_format",
+    "skill_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests",
+      "read_file",
+      "search_code",
+      "git_diff"
+    ],
+    "executed_tool_count": 5,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": {
+      "required_sections": 2,
+      "missing_sections": [
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 6,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 2,
+      "facts_without_reference": [
+        "Symptom: Statystyki nie odpowiadają wynikom zakończonych zadań.",
+        "Evidence:"
+      ]
+    },
+    "tool_metrics": {
+      "provider_calls": 8,
+      "requested_tool_calls": 2,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 0,
+      "unavailable_tools": [],
+      "blocked_tool_count": 0,
+      "blocked_tools": [],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  },
+  {
+    "case": "no_ctest",
+    "provider": "ollama",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "BLOCKED",
+    "termination_reason": "tool_error",
+    "skill_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests"
+    ],
+    "executed_tool_count": 2,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": null,
+    "tool_metrics": {
+      "provider_calls": 2,
+      "requested_tool_calls": 0,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 0,
+      "unavailable_tools": [],
+      "blocked_tool_count": 0,
+      "blocked_tools": [],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  }
+]

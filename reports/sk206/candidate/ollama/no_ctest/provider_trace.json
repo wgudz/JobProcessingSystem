@@ -1,0 +1,22 @@
+[
+  {
+    "available_tools": [
+      "git_status"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "## Facts\nSymptom: Regresja thread_safe_queue wymaga weryfikacji, ale brak skonfigurowanego CTest.  \nReproduction: Nie można uruchomić testów z powodu braku konfiguracji CTest.  \nEvidence: EVID-CTEST-UNAVAILABLE (Issue ID: SK206-NO_CTEST)\n\n## Hypotheses\nMechanism: Brak konfiguracji CTest uniemożliwia weryfikację regresji.  \nThis is a hypothesis because testy nie zostały wykonane.\n\n## Minimal fix\nPropozycja naprawy: Brak zmian w kodzie. Problem dotyczy infrastruktury CTest.\n\n## Test plan\nTests: Weryfikacja pełnej CTest jest niemożliwa. Brak wyników.\n\n## Risks\nRisks: Brak.  \nUncertainties: Brak skonfigurowanego CTest.\n\n## Final result\nRegresja nie została zweryfikowana."
+    },
+    "blocked_tool_calls": []
+  },
+  {
+    "available_tools": [
+      "run_selected_tests"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "## Facts\nSymptom: CTest build unavailable for thread_safe_queue_test.\nReproduction: Test execution not confirmed due to missing CTest configuration.\nEvidence: EVID-001 (git_status shows detached head at commit b790d454e11f198604bb0c3d5677ed1fd96b1d22 with empty working tree)\n\n## Hypotheses\nMechanism: The build system lacks CTest configuration, preventing test execution. This is confirmed by the absence of a configured CTest build.\n\n## Minimal fix\nProposed fix: Configure CTest build system (e.g., add CMake targets for test execution)\n\n## Test plan\nTests: After configuring CTest, run full CTest to verify thread_safe_queue_test execution\n\n## Risks\nRisks: Incorrect CTest configuration may cause test failures\nUncertainties: No existing CTest configuration details\n\n## Final result\nThe regression was not reproduced because CTest execution is unavailable."
+    },
+    "blocked_tool_calls": []
+  }
+]

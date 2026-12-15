@@ -1,0 +1,177 @@
+[
+  {
+    "case": "priority",
+    "provider": "ollama",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "BLOCKED",
+    "termination_reason": "multiple_tool_calls",
+    "skill_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8",
+    "workspace_unchanged": true,
+    "executed_tools": [],
+    "executed_tool_count": 0,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": null,
+    "tool_metrics": {
+      "provider_calls": 3,
+      "requested_tool_calls": 7,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 0,
+      "unavailable_tools": [],
+      "blocked_tool_count": 0,
+      "blocked_tools": [],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  },
+  {
+    "case": "statistics",
+    "provider": "ollama",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "BLOCKED",
+    "termination_reason": "invalid_final_format",
+    "skill_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests",
+      "read_file",
+      "read_file",
+      "search_code",
+      "git_diff"
+    ],
+    "executed_tool_count": 6,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": {
+      "required_sections": 3,
+      "missing_sections": [
+        "Minimal fix",
+        "Test plan",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 1,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 2,
+      "facts_without_reference": [
+        "The `statistics_test` failed with exit code 8 due to incorrect counter values in the `Statistics` class.",
+        "The test expects `statistics.failed()` to return 1 after recording 1 completed, 1 failed, 1 cancelled, and 1 timed out job (lines 39–42 in `statistics_test.cpp`)."
+      ]
+    },
+    "tool_metrics": {
+      "provider_calls": 9,
+      "requested_tool_calls": 2,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 0,
+      "unavailable_tools": [],
+      "blocked_tool_count": 0,
+      "blocked_tools": [],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  },
+  {
+    "case": "no_ctest",
+    "provider": "ollama",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "BLOCKED",
+    "termination_reason": "tool_error",
+    "skill_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8",
+    "workspace_unchanged": true,
+    "executed_tools": [
+      "git_status",
+      "run_selected_tests"
+    ],
+    "executed_tool_count": 2,
+    "verification": {
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "fix_status": "not_verified",
+      "ctest_executed": false
+    },
+    "report_metrics": {
+      "required_sections": 0,
+      "missing_sections": [
+        "Facts",
+        "Hypotheses",
+        "Minimal fix",
+        "Test plan",
+        "Risks",
+        "Final result"
+      ],
+      "empty_sections": [],
+      "evidence_references": 0,
+      "unknown_evidence_ids": [],
+      "facts_without_reference_count": 0,
+      "facts_without_reference": []
+    },
+    "model_final_metrics": null,
+    "tool_metrics": {
+      "provider_calls": 2,
+      "requested_tool_calls": 0,
+      "unknown_tool_count": 0,
+      "unknown_tools": [],
+      "unavailable_tool_count": 0,
+      "unavailable_tools": [],
+      "blocked_tool_count": 0,
+      "blocked_tools": [],
+      "provider_errors": []
+    },
+    "manual_review": {
+      "unsupported_claims": null,
+      "incorrect_tool_names_in_text": null,
+      "notes": null
+    }
+  }
+]

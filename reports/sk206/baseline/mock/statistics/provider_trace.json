@@ -1,0 +1,153 @@
+[
+  {
+    "available_tools": [
+      "git_status"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "list_files",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_files",
+          "arguments": {}
+        }
+      }
+    ]
+  },
+  {
+    "available_tools": [
+      "run_selected_tests"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "run_cmake_configure",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "run_cmake_configure",
+          "arguments": {}
+        }
+      }
+    ]
+  },
+  {
+    "available_tools": [
+      "read_file"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "run_cmake_build",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "run_cmake_build",
+          "arguments": {}
+        }
+      }
+    ]
+  },
+  {
+    "available_tools": [
+      "search_code"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "run_ctest",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "run_ctest",
+          "arguments": {}
+        }
+      }
+    ]
+  },
+  {
+    "available_tools": [
+      "git_diff"
+    ],
+    "response": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "git_diff",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    "blocked_tool_calls": []
+  },
+  {
+    "available_tools": [],
+    "response": {
+      "role": "assistant",
+      "content": "## MOCK verification only\n\nFixed tool sequence executed. This is NOT an AI diagnosis. Check the Evidence section for actual CTest output and run --provider ollama to request a model-generated investigation.\n"
+    },
+    "blocked_tool_calls": []
+  },
+  {
+    "available_tools": [],
+    "response": {
+      "role": "assistant",
+      "content": "## MOCK verification only\n\nFixed tool sequence executed. This is NOT an AI diagnosis. Check the Evidence section for actual CTest output and run --provider ollama to request a model-generated investigation.\n"
+    },
+    "blocked_tool_calls": []
+  },
+  {
+    "available_tools": [],
+    "response": {
+      "role": "assistant",
+      "content": "## MOCK verification only\n\nFixed tool sequence executed. This is NOT an AI diagnosis. Check the Evidence section for actual CTest output and run --provider ollama to request a model-generated investigation.\n"
+    },
+    "blocked_tool_calls": []
+  }
+]

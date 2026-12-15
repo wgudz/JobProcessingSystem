@@ -1,0 +1,435 @@
+{
+  "session_id": "80ac06ba7cd44a2fa16621cffec072e7",
+  "issue_id": "SK206-NO_CTEST",
+  "status": "BLOCKED",
+  "model": "qwen3:4b",
+  "repo_head": "b790d454e11f198604bb0c3d5677ed1fd96b1d22",
+  "events": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "result": {
+        "tool": "git_status",
+        "arguments": {},
+        "status": "OK",
+        "exit_code": null,
+        "stdout": "{\"branch\": \"(detached)\", \"head\": \"b790d454e11f198604bb0c3d5677ed1fd96b1d22\", \"working_tree\": []}",
+        "stderr": "",
+        "duration_ms": 101,
+        "truncated": false,
+        "error": ""
+      },
+      "sha256": "838cd809dd8a8a9e19f6dda996c1247c846df16496e34cbc5b5972bd76266bca"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "run_selected_tests",
+      "arguments": {
+        "tests": [
+          "thread_safe_queue_test"
+        ]
+      },
+      "result": {
+        "tool": "run_selected_tests",
+        "arguments": {
+          "tests": [
+            "thread_safe_queue_test"
+          ]
+        },
+        "status": "NOT_FOUND",
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "duration_ms": 0,
+        "truncated": false,
+        "error": "Build directory not found"
+      },
+      "sha256": "5fb0bbc540f4670516ee427178ae3e3f25bd87a8c231af74a318985ad0824a38"
+    }
+  ],
+  "findings": {
+    "facts": [],
+    "hypotheses": "",
+    "minimal_change": "",
+    "test_plan": "",
+    "risks": "",
+    "final_result": "Build directory not found"
+  },
+  "verification": {
+    "build": "NOT_RUN",
+    "ctest": "NOT_RUN",
+    "fix_status": "not_verified",
+    "ctest_executed": false
+  },
+  "limitations": [
+    "CTest was not executed.",
+    "Expensive test skipped: run_ctest. Conclusion not confirmed."
+  ],
+  "plan": [
+    {
+      "id": "PLAN-001",
+      "tool": "git_status",
+      "arguments": {},
+      "purpose": "Confirm repository HEAD and working tree.",
+      "decisive_result": "Repository state is known before diagnosis.",
+      "fallback": "Continue with available evidence and report missing Git context.",
+      "required": true,
+      "expensive": false,
+      "status": "DONE",
+      "evidence_id": "EVID-001"
+    },
+    {
+      "id": "PLAN-002",
+      "tool": "run_selected_tests",
+      "arguments": {
+        "tests": [
+          "thread_safe_queue_test"
+        ]
+      },
+      "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+      "decisive_result": "The selected test either passes or reproduces the failure.",
+      "fallback": "Inspect relevant code before running more tests.",
+      "required": true,
+      "expensive": false,
+      "status": "FAILED",
+      "evidence_id": "EVID-002"
+    },
+    {
+      "id": "PLAN-003",
+      "tool": "read_file",
+      "arguments": {
+        "path": "tests/thread_safe_queue_test.cpp"
+      },
+      "purpose": "Read the test that defines expected behaviour.",
+      "decisive_result": "Expected behaviour is known from the test source.",
+      "fallback": "Report that the test source could not be inspected.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-004",
+      "tool": "search_code",
+      "arguments": {
+        "query": "ThreadSafeQueue"
+      },
+      "purpose": "Locate code related to the reported module.",
+      "decisive_result": "Relevant source or test locations are found.",
+      "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-005",
+      "tool": "git_diff",
+      "arguments": {},
+      "purpose": "Inspect current source changes related to the regression.",
+      "decisive_result": "Current relevant source changes are known.",
+      "fallback": "Report that no current source diff was available.",
+      "required": true,
+      "expensive": false,
+      "status": "PENDING"
+    },
+    {
+      "id": "PLAN-006",
+      "tool": "run_ctest",
+      "arguments": {},
+      "purpose": "Perform full verification.",
+      "decisive_result": "Full CTest result is available.",
+      "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+      "required": false,
+      "expensive": true,
+      "status": "SKIPPED",
+      "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+    }
+  ],
+  "plan_history": [
+    {
+      "revision": 1,
+      "reason": "Initial plan created from issue and test mapping.",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "reason": "EVID-001: git_status -> OK",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "reason": "EVID-002: run_selected_tests -> NOT_FOUND",
+      "plan": [
+        {
+          "id": "PLAN-001",
+          "tool": "git_status",
+          "arguments": {},
+          "purpose": "Confirm repository HEAD and working tree.",
+          "decisive_result": "Repository state is known before diagnosis.",
+          "fallback": "Continue with available evidence and report missing Git context.",
+          "required": true,
+          "expensive": false,
+          "status": "DONE",
+          "evidence_id": "EVID-001"
+        },
+        {
+          "id": "PLAN-002",
+          "tool": "run_selected_tests",
+          "arguments": {
+            "tests": [
+              "thread_safe_queue_test"
+            ]
+          },
+          "purpose": "Check whether thread_safe_queue_test reproduces the issue.",
+          "decisive_result": "The selected test either passes or reproduces the failure.",
+          "fallback": "Inspect relevant code before running more tests.",
+          "required": true,
+          "expensive": false,
+          "status": "FAILED",
+          "evidence_id": "EVID-002"
+        },
+        {
+          "id": "PLAN-003",
+          "tool": "read_file",
+          "arguments": {
+            "path": "tests/thread_safe_queue_test.cpp"
+          },
+          "purpose": "Read the test that defines expected behaviour.",
+          "decisive_result": "Expected behaviour is known from the test source.",
+          "fallback": "Report that the test source could not be inspected.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-004",
+          "tool": "search_code",
+          "arguments": {
+            "query": "ThreadSafeQueue"
+          },
+          "purpose": "Locate code related to the reported module.",
+          "decisive_result": "Relevant source or test locations are found.",
+          "fallback": "Use other read-only evidence and mark the conclusion as unconfirmed.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-005",
+          "tool": "git_diff",
+          "arguments": {},
+          "purpose": "Inspect current source changes related to the regression.",
+          "decisive_result": "Current relevant source changes are known.",
+          "fallback": "Report that no current source diff was available.",
+          "required": true,
+          "expensive": false,
+          "status": "PENDING"
+        },
+        {
+          "id": "PLAN-006",
+          "tool": "run_ctest",
+          "arguments": {},
+          "purpose": "Perform full verification.",
+          "decisive_result": "Full CTest result is available.",
+          "fallback": "Keep the conclusion unconfirmed and record the limitation.",
+          "required": false,
+          "expensive": true,
+          "status": "SKIPPED",
+          "skip_reason": "Deferred until a fix is applied; the proposed fix is not confirmed."
+        }
+      ]
+    }
+  ],
+  "rejected_final": "",
+  "executed_flow": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "status": "OK"
+    },
+    {
+      "id": "EVID-002",
+      "tool": "run_selected_tests",
+      "status": "NOT_FOUND"
+    }
+  ],
+  "skill_metadata": {
+    "name": "job-regression-triage",
+    "version": "unversioned",
+    "instructions_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676",
+    "references_loaded": [],
+    "references_skipped": [],
+    "reference_count": 0,
+    "reference_bytes": 0,
+    "limits": {
+      "max_documents": 5,
+      "max_bytes": 12000
+    },
+    "limits_reached": []
+  },
+  "skill_selection": {
+    "selected": "job-regression-triage",
+    "mode": "manual",
+    "reason": "Explicit Skill selection",
+    "path": "skills/job-regression-triage/SKILL.md",
+    "version": "unversioned",
+    "instructions_sha256": "ed7414e844b68021e11cc5f380e51ef4e34197db1bd8aecbac5d6f348189b676"
+  },
+  "termination_reason": "tool_error",
+  "steps": 2,
+  "tool_calls": 2,
+  "provider_calls": 2
+}

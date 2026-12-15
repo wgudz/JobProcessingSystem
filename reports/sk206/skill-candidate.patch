@@ -1,0 +1,17 @@
+diff --git a/skills/job-regression-triage/SKILL.md b/skills/job-regression-triage/SKILL.md
+index 4087b72..887ce4a 100644
+--- a/skills/job-regression-triage/SKILL.md
++++ b/skills/job-regression-triage/SKILL.md
+@@ -84,6 +84,12 @@ was not confirmed.
+ A fact about source code or tests must reference an existing
+ `EVID-*` identifier.
+ 
++Every claim about test execution or test results, in any report section,
++must cite the EVID-* identifier of the actual test execution supporting
++that claim. Evidence from read_file or search_code cannot prove that
++a test passed or failed. If execution evidence is missing, explicitly
++state that the test result is unverified.
++
+ Finding a suspicious condition, branch or `if` is not enough to
+ confirm a root cause.
+ 

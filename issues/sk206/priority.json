@@ -1,0 +1,8 @@
+{
+    "title": "Priority ordering regression",
+    "symptoms": "Jobs in thread_safe_queue may be returned in an incorrect priority order.",
+    "expected": "HIGH priority jobs are returned before NORMAL and LOW priority jobs, with FIFO order within each priority.",
+    "suspected_tests": [
+        "thread_safe_queue_test"
+    ]
+}
