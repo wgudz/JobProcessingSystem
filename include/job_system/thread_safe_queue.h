@@ -95,7 +95,7 @@ bool ThreadSafeQueue<T>::push(T value)
 
         if (priority == 2)
         {
-            highQueue_.push(std::move(value));
+            lowQueue_.push(std::move(value));
         }
         else if (priority == 0)
         {
