@@ -1,0 +1,27 @@
+Test project A:/JobProcessingSystem-inc304/build
+      Start  1: smoke_test
+ 1/11 Test  #1: smoke_test .......................   Passed    0.01 sec
+      Start  2: job_test
+ 2/11 Test  #2: job_test .........................   Passed    0.01 sec
+      Start  3: job_executor_test
+ 3/11 Test  #3: job_executor_test ................   Passed    0.03 sec
+      Start  4: thread_safe_queue_test
+ 4/11 Test  #4: thread_safe_queue_test ...........   Passed    0.01 sec
+      Start  5: worker_test
+ 5/11 Test  #5: worker_test ......................   Passed    0.08 sec
+      Start  6: worker_pool_test
+ 6/11 Test  #6: worker_pool_test .................   Passed    0.56 sec
+      Start  7: job_manager_test
+ 7/11 Test  #7: job_manager_test .................   Passed    1.51 sec
+      Start  8: logger_test
+ 8/11 Test  #8: logger_test ......................   Passed    0.02 sec
+      Start  9: statistics_test
+ 9/11 Test  #9: statistics_test ..................   Passed    0.01 sec
+      Start 10: producer_consumer_test
+10/11 Test #10: producer_consumer_test ...........   Passed    0.02 sec
+      Start 11: cancellation_timeout_test
+11/11 Test #11: cancellation_timeout_test ........   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   2.36 sec

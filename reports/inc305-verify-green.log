@@ -1,0 +1,167 @@
+
+> C:\Users\wojte\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe -m unittest discover -s tests_ai -v
+Provider: mock; model: none (mock)
+Skill: job-processing-triage
+Skill selection: default
+Selection reason: Configured default Skill
+Status: COMPLETED
+Reason: final_answer
+Steps: 2
+Tool calls: 1
+Evidence: C:\Users\wojte\AppData\Local\Temp\tmpbjf_ngsm\reports\evidence-0b7a5556c58042489c59585bae1cf833.json
+  search_code: exit=None
+Report: C:\Users\wojte\AppData\Local\Temp\tmpbjf_ngsm\reports\search-report.md
+
+Search completed.
+Provider: mock; model: none (mock)
+Skill: job-pr-review
+Skill selection: manual
+Selection reason: Explicit Skill selection
+Status: COMPLETED
+Reason: final_answer
+Steps: 1
+Tool calls: 2
+Evidence: C:\Users\wojte\AppData\Local\Temp\tmppxu05iva\reports\evidence-e37b8a7a2e0c4688a3ed27107caba632.json
+  git_status: exit=None
+  git_compare: exit=0
+Report: C:\Users\wojte\AppData\Local\Temp\tmppxu05iva\reports\pr-review.md
+
+## Facts
+
+- Zmieniono test (EVID-002).
+
+## Hypotheses
+
+Brak dodatkowych hipotez.
+
+## Minimal fix
+
+Brak proponowanej poprawki.
+
+## Test plan
+
+SprawdziŠ wymagane wyniki CTest.
+
+## Risks
+
+Brak dodatkowych komentarzy.
+
+## Final result
+
+Recommendation: insufficient_evidence
+TRAINING_REGRESSION=APPLIED: priority
+Next: python scripts/verify_lab.py --expect red
+Agent never applies fixes: student reviews the diff and makes the repairs.
+TRAINING_REGRESSION=APPLIED: priority
+Next: python scripts/verify_lab.py --expect red
+Agent never applies fixes: student reviews the diff and makes the repairs.
+TRAINING_REGRESSION=APPLIED: statistics
+Next: python scripts/verify_lab.py --expect red
+Agent never applies fixes: student reviews the diff and makes the repairs.
+
+Skill: job-regression-triage
+  git_status {}
+  read_file {'path': 'tests/thread_safe_queue_test.cpp'}
+  search_code {'query': 'ThreadSafeQueue'}
+  git_diff {}
+
+Skill: job-concurrency-review
+  git_status {}
+  git_diff {}
+  read_file {'path': 'include/job_system/thread_safe_queue.h'}
+  search_code {'query': 'ThreadSafeQueue'}
+
+Test.test_invalid_reference_paths) ... ok
+test_legacy_api (test_skill_references.SkillReferencesTest.test_legacy_api) ... ok
+test_manifest_symlink (test_skill_references.SkillReferencesTest.test_manifest_symlink) ... ok
+test_missing_reference (test_skill_references.SkillReferencesTest.test_missing_reference) ... ok
+test_no_manifest (test_skill_references.SkillReferencesTest.test_no_manifest) ... ok
+test_oversized_manifest (test_skill_references.SkillReferencesTest.test_oversized_manifest) ... ok
+test_oversized_reference (test_skill_references.SkillReferencesTest.test_oversized_reference) ... ok
+test_reference_metadata_in_reports (test_skill_references.SkillReferencesTest.test_reference_metadata_in_reports) ... ok
+test_undeclared_file_is_not_loaded (test_skill_references.SkillReferencesTest.test_undeclared_file_is_not_loaded) ... ok
+test_utf8_byte_count (test_skill_references.SkillReferencesTest.test_utf8_byte_count) ... ok
+test_valid_reference (test_skill_references.SkillReferencesTest.test_valid_reference) ... ok
+test_cli_lists_skills_without_provider (test_skill_selector.SkillSelectorTest.test_cli_lists_skills_without_provider) ... ok
+test_cli_manual_selection_overrides_suggestion (test_skill_selector.SkillSelectorTest.test_cli_manual_selection_overrides_suggestion) ... ok
+test_cli_suggestion_without_provider (test_skill_selector.SkillSelectorTest.test_cli_suggestion_without_provider) ... ok
+test_conflicting_suggestions (test_skill_selector.SkillSelectorTest.test_conflicting_suggestions) ... ok
+test_default_selection (test_skill_selector.SkillSelectorTest.test_default_selection) ... ok
+test_discover_valid_skills (test_skill_selector.SkillSelectorTest.test_discover_valid_skills) ... ok
+test_invalid_selection_does_not_open_files (test_skill_selector.SkillSelectorTest.test_invalid_selection_does_not_open_files) ... ok
+test_listing_does_not_read_references (test_skill_selector.SkillSelectorTest.test_listing_does_not_read_references) ... ok
+test_manual_selection (test_skill_selector.SkillSelectorTest.test_manual_selection) ... ok
+test_manual_selection_overrides_suggestion (test_skill_selector.SkillSelectorTest.test_manual_selection_overrides_suggestion) ... ok
+test_mismatched_skill_name (test_skill_selector.SkillSelectorTest.test_mismatched_skill_name) ... ok
+test_missing_description (test_skill_selector.SkillSelectorTest.test_missing_description) ... ok
+test_no_matching_rule (test_skill_selector.SkillSelectorTest.test_no_matching_rule) ... ok
+test_pr_metadata_suggestion (test_skill_selector.SkillSelectorTest.test_pr_metadata_suggestion) ... ok
+test_same_issue_different_skill_execution (test_skill_selector.SkillSelectorTest.test_same_issue_different_skill_execution) ... ok
+test_unique_suggestions (test_skill_selector.SkillSelectorTest.test_unique_suggestions) ... ok
+test_unknown_skill (test_skill_selector.SkillSelectorTest.test_unknown_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 171 tests in 26.151s
+
+OK
+
+
+> cmake -S A:\JobProcessingSystem-inc304 -B A:\JobProcessingSystem-inc304\build
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: A:/JobProcessingSystem-inc304/build
+
+
+
+> cmake --build A:\JobProcessingSystem-inc304\build --config Debug --parallel 2
+Wersja programu MSBuild 17.14.14+a129329f1 dla .NET Framework
+
+  job_system_lib.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\job_system_lib.lib
+  producer_consumer_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\producer_consumer_test.exe
+  cancellation_timeout_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\cancellation_timeout_test.exe
+  logger_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\logger_test.exe
+  smoke_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\smoke_test.exe
+  job_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\job_test.exe
+  job_system.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\job_system.exe
+  statistics_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\statistics_test.exe
+  job_manager_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\job_manager_test.exe
+  thread_safe_queue_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\thread_safe_queue_test.exe
+  job_executor_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\job_executor_test.exe
+  worker_pool_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\worker_pool_test.exe
+  worker_test.vcxproj -> A:\JobProcessingSystem-inc304\build\Debug\worker_test.exe
+
+
+
+> ctest --test-dir A:\JobProcessingSystem-inc304\build -C Debug --output-on-failure
+Test project A:/JobProcessingSystem-inc304/build
+      Start  1: smoke_test
+ 1/11 Test  #1: smoke_test .......................   Passed    0.01 sec
+      Start  2: job_test
+ 2/11 Test  #2: job_test .........................   Passed    0.01 sec
+      Start  3: job_executor_test
+ 3/11 Test  #3: job_executor_test ................   Passed    0.03 sec
+      Start  4: thread_safe_queue_test
+ 4/11 Test  #4: thread_safe_queue_test ...........   Passed    0.01 sec
+      Start  5: worker_test
+ 5/11 Test  #5: worker_test ......................   Passed    0.08 sec
+      Start  6: worker_pool_test
+ 6/11 Test  #6: worker_pool_test .................   Passed    0.54 sec
+      Start  7: job_manager_test
+ 7/11 Test  #7: job_manager_test .................   Passed    1.53 sec
+      Start  8: logger_test
+ 8/11 Test  #8: logger_test ......................   Passed    0.01 sec
+      Start  9: statistics_test
+ 9/11 Test  #9: statistics_test ..................   Passed    0.01 sec
+      Start 10: producer_consumer_test
+10/11 Test #10: producer_consumer_test ...........   Passed    0.02 sec
+      Start 11: cancellation_timeout_test
+11/11 Test #11: cancellation_timeout_test ........   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   2.34 sec
+
+
+FAILED_TESTS= []
+ACCEPTANCE_GREEN=PASS

@@ -1,0 +1,26 @@
+diff --git a/include/job_system/thread_safe_queue.h b/include/job_system/thread_safe_queue.h
+index 4bca4ca..028cbd4 100644
+--- a/include/job_system/thread_safe_queue.h
++++ b/include/job_system/thread_safe_queue.h
+@@ -95,7 +95,7 @@ bool ThreadSafeQueue<T>::push(T value)
+ 
+         if (priority == 2)
+         {
+-            lowQueue_.push(std::move(value));
++            highQueue_.push(std::move(value));
+         }
+         else if (priority == 0)
+         {
+diff --git a/src/statistics.cpp b/src/statistics.cpp
+index 46096ab..d613061 100644
+--- a/src/statistics.cpp
++++ b/src/statistics.cpp
+@@ -35,7 +35,7 @@ void Statistics::recordCancelled(
+ {
+     std::lock_guard<std::mutex> lock(mutex_);
+ 
+-    ++failed_;
++    ++cancelled_;
+     ++finishedJobs_;
+ 
+     totalWaitTime_ += waitTime;
