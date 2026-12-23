@@ -1,0 +1,108 @@
+{
+  "session": {
+    "id": "635ebf506086465b93ea8fad78432b22",
+    "repo_sha": "9eddee6112b3bd7879dd17a79ea638746a1a0437",
+    "provider": "OllamaProvider",
+    "model": "qwen3:4b",
+    "skill": "job-regression-triage",
+    "allow_exec": true,
+    "program_version": "0.1"
+  },
+  "skill_metadata": {
+    "name": "job-regression-triage",
+    "version": "unversioned",
+    "instructions_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8",
+    "references_loaded": [],
+    "references_skipped": [],
+    "reference_count": 0,
+    "reference_bytes": 0,
+    "limits": {
+      "max_documents": 5,
+      "max_bytes": 12000
+    },
+    "limits_reached": []
+  },
+  "skill_selection": {
+    "selected": "job-regression-triage",
+    "mode": "manual",
+    "reason": "Explicit Skill selection",
+    "path": "skills/job-regression-triage/SKILL.md",
+    "version": "unversioned",
+    "instructions_sha256": "c3a191b01dded2638951faf28adbfd2ae3009c8c102e4bf543db140f389ce4b8"
+  },
+  "evidence": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "status": "OK",
+      "exit_code": null,
+      "duration_ms": 88,
+      "truncated": false,
+      "error": "",
+      "sha256": "e62f55dd2be451188a9625bba370e12c38a33a3c84ac0e22a380046d01044c03",
+      "stdout": "{\"branch\": \"training/ai-job-processing\", \"head\": \"9eddee6112b3bd7879dd17a79ea638746a1a0437\", \"working_tree\": [{\"index\": \" \", \"worktree\": \"M\", \"path\": \"src/statistics.cpp\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__init__.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__main__.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/__init__.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/__main__.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/cli.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/pr_review.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/providers.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/runner.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/skill_loader.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/skill_selector.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/tools.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/cli.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/pr_review.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/providers.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/runner.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/skill_loader.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/skill_selector.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/test_map.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/tools.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/BUG-001.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk201-queue.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk201-statistics.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk202-doc-review.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk202-queue-review.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk206/no_ctest.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk206/priority.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk206/statistics.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/evidence-425c9bb0ea104504866164456e591fa5.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc301-green.log\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc302-agent.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc302-agent.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc302-focused.log\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc302-red.log\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc302-regression.patch\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc303-red.log\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/__pycache__/evaluate_skill_quality.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/__pycache__/regression_lab.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/check_environment.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/evaluate_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/prepare_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/regression_lab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/run_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/verify_lab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-concurrency-review/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-pr-review/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/agents/openai.yaml\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/references.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/references/architecture.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/references/triage.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-regression-triage/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_agentlab.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_job_concurrency_review.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_job_pr_review.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_regression_lab.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_sk202_contract.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_skill_quality.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_skill_references.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_skill_selector.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_agentlab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_job_concurrency_review.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_job_pr_review.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_regression_lab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_skill_references.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_skill_selector.py\"}]}",
+      "stderr": ""
+    },
+    {
+      "id": "EVID-002",
+      "tool": "run_selected_tests",
+      "arguments": {
+        "tests": [
+          "statistics_test"
+        ]
+      },
+      "status": "COMMAND_FAILED",
+      "exit_code": 8,
+      "duration_ms": 66,
+      "truncated": false,
+      "error": "",
+      "sha256": "76339a8ecbf3a696ccbe20285dbe6946669683a9c526aea940333a06f72a901e",
+      "stdout": "Test project A:/JobProcessingSystem-training/build\n    Start 9: statistics_test\n1/1 Test #9: statistics_test ..................***Failed    0.01 sec\nTest failed: statistics.failed() == 1\nFile: A:\\JobProcessingSystem-training\\tests\\statistics_test.cpp\nLine: 39\n\n\n0% tests passed, 1 tests failed out of 1\n\nTotal Test time (real) =   0.01 sec\n\nThe following tests FAILED:\n\t  9 - statistics_test (Failed)\n",
+      "stderr": "Errors while running CTest\n"
+    },
+    {
+      "id": "EVID-003",
+      "tool": "read_file",
+      "arguments": {
+        "path": "tests/statistics_test.cpp"
+      },
+      "status": "OK",
+      "exit_code": null,
+      "duration_ms": 1,
+      "truncated": false,
+      "error": "",
+      "sha256": "e85a8417da81f32607c2998f48ca00c56dc35804289b28bfdd0511e1da9ed36c",
+      "stdout": "#include \"job_system/statistics.h\"\n\n#include \"test_utils.h\"\n#include <chrono>\n\nint main()\n{\n    Statistics statistics;\n\n    REQUIRE(statistics.completed() == 0);\n    REQUIRE(statistics.failed() == 0);\n    REQUIRE(statistics.cancelled() == 0);\n    REQUIRE(statistics.timedOut() == 0);\n\n    REQUIRE(statistics.averageWaitTimeMs() == 0.0);\n    REQUIRE(statistics.averageExecutionTimeMs() == 0.0);\n\n    statistics.recordCompleted(\n        std::chrono::milliseconds(10),\n        std::chrono::milliseconds(100)\n    );\n\n    statistics.recordFailed(\n        std::chrono::milliseconds(20),\n        std::chrono::milliseconds(200)\n    );\n\n    statistics.recordCancelled(\n        std::chrono::milliseconds(30),\n        std::chrono::milliseconds(300)\n    );\n\n    statistics.recordTimedOut(\n        std::chrono::milliseconds(40),\n        std::chrono::milliseconds(400)\n    );\n\n    REQUIRE(statistics.completed() == 1);\n    REQUIRE(statistics.failed() == 1);\n    REQUIRE(statistics.cancelled() == 1);\n    REQUIRE(statistics.timedOut() == 1);\n\n    REQUIRE(statistics.averageWaitTimeMs() == 25.0);\n    REQUIRE(statistics.averageExecutionTimeMs() == 250.0);\n\n    return 0;\n}",
+      "stderr": ""
+    },
+    {
+      "id": "EVID-004",
+      "tool": "search_code",
+      "arguments": {
+        "query": "Statistics"
+      },
+      "status": "OK",
+      "exit_code": null,
+      "duration_ms": 11,
+      "truncated": true,
+      "error": "",
+      "sha256": "3de3369827a361a41dd37b1b1284ef5c274ab6a3f2e91a3f9bcd9f63d8bf1ab8",
+      "stdout": "{\"query\": \"Statistics\", \"matches\": [{\"path\": \"app/main.cpp\", \"line\": 80, \"context\": \"std::cout << \\\"5. Statistics\\\\n\\\";\"}, {\"path\": \"app/main.cpp\", \"line\": 286, \"context\": \"std::cout << \\\"\\\\n=== Statistics ===\\\\n\\\";\"}, {\"path\": \"include/job_system/job.h\", \"line\": 68, \"context\": \"bool markStatisticsRecorded();\"}, {\"path\": \"include/job_system/job_manager.h\", \"line\": 38, \"context\": \"const Statistics& statistics() const;\"}, {\"path\": \"include/job_system/statistics.h\", \"line\": 7, \"context\": \"class Statistics\"}, {\"path\": \"include/job_system/worker.h\", \"line\": 20, \"context\": \"Statistics& statistics,\"}, {\"path\": \"include/job_system/worker.h\", \"line\": 39, \"context\": \"Statistics& statistics_;\"}, {\"path\": \"include/job_system/worker_pool.h\", \"line\": 24, \"context\": \"const Statistics& statistics() const;\"}, {\"path\": \"include/job_system/worker_pool.h\", \"line\": 25, \"context\": \"Statistics& statistics();\"}, {\"path\": \"include/job_system/worker_pool.h\", \"line\": 31, \"context\": \"Statistics statistics_;\"}, {\"path\": \"src/job.cpp\", \"line\": 218, \"context\": \"bool Job::markStatisticsRecorded()\"}, {\"path\": \"src/job_manager.cpp\", \"line\": 158, \"context\": \"if (job->markStatisticsRecorded())\"}, {\"path\": \"src/job_manager.cpp\", \"line\": 175, \"context\": \"const Statistics& JobManager::statistics() const\"}, {\"path\": \"src/statistics.cpp\", \"line\": 3, \"context\": \"void Statistics::recordCompleted(\"}, {\"path\": \"src/statistics.cpp\", \"line\": 17, \"context\": \"void Statistics::recordFailed(\"}, {\"path\": \"src/statistics.cpp\", \"line\": 31, \"context\": \"void Statistics::recordCancelled(\"}, {\"path\": \"src/statistics.cpp\", \"line\": 45, \"context\": \"void Statistics::recordTimedOut(\"}, {\"path\": \"src/statistics.cpp\", \"line\": 59, \"context\": \"std::size_t Statistics::completed() const\"}, {\"path\": \"src/statistics.cpp\", \"line\": 65, \"context\": \"std::size_t Statistics::failed() const\"}, {\"path\": \"src/statistics.cpp\", \"line\": 71, \"context\": \"std::size_t Statistics::cancelled() const\"}], \"count\": 20}",
+      "stderr": ""
+    },
+    {
+      "id": "EVID-005",
+      "tool": "git_diff",
+      "arguments": {},
+      "status": "OK",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "truncated": false,
+      "error": "",
+      "sha256": "40d04aede15bfcb9a38a401ad605e4ec11044d12dd4e4575a9f30da7305ec270",
+      "stdout": "{\"unstaged\": \"diff --git a/src/statistics.cpp b/src/statistics.cpp\\nindex d613061..46096ab 100644\\n--- a/src/statistics.cpp\\n+++ b/src/statistics.cpp\\n@@ -35,7 +35,7 @@ void Statistics::recordCancelled(\\n {\\n     std::lock_guard<std::mutex> lock(mutex_);\\n \\n-    ++cancelled_;\\n+    ++failed_;\\n     ++finishedJobs_;\\n \\n     totalWaitTime_ += waitTime;\\n\", \"staged\": \"\"}",
+      "stderr": ""
+    }
+  ]
+}

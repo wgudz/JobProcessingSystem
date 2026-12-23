@@ -1,0 +1,13 @@
+diff --git a/src/statistics.cpp b/src/statistics.cpp
+index d613061..46096ab 100644
+--- a/src/statistics.cpp
++++ b/src/statistics.cpp
+@@ -35,7 +35,7 @@ void Statistics::recordCancelled(
+ {
+     std::lock_guard<std::mutex> lock(mutex_);
+ 
+-    ++cancelled_;
++    ++failed_;
+     ++finishedJobs_;
+ 
+     totalWaitTime_ += waitTime;

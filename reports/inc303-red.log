@@ -1,0 +1,22 @@
+Test project A:/JobProcessingSystem-training/build
+    Start 9: statistics_test
+1/1 Test #9: statistics_test ..................***Failed    0.02 sec
+Test failed: statistics.failed() == 1
+File: A:\JobProcessingSystem-training\tests\statistics_test.cpp
+Line: 39
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.03 sec
+
+The following tests FAILED:
+	  9 - statistics_test (Failed)
+ctest : Errors while running CTest
+At line:1 char:1
++ ctest --test-dir build -C Debug -R "^statistics_test$" --output-on-fa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Errors while running CTest:String) 
+    [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
