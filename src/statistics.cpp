@@ -35,7 +35,7 @@ void Statistics::recordCancelled(
 {
     std::lock_guard<std::mutex> lock(mutex_);
 
-    ++failed_;
+    ++cancelled_;
     ++finishedJobs_;
 
     totalWaitTime_ += waitTime;
