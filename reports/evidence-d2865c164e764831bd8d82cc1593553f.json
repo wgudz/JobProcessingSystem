@@ -1,0 +1,45 @@
+{
+  "session": {
+    "id": "d2865c164e764831bd8d82cc1593553f",
+    "repo_sha": "9eddee6112b3bd7879dd17a79ea638746a1a0437",
+    "provider": "OllamaProvider",
+    "model": "qwen3:4b",
+    "skill": "job-processing-triage",
+    "allow_exec": true,
+    "program_version": "0.1"
+  },
+  "skill_metadata": {
+    "name": "job-processing-triage",
+    "version": "1.0",
+    "instructions_sha256": "23df6a617491d891fa41252fb7aaeab2f40e8f06b83406251baef780108f325a",
+    "references_loaded": [
+      {
+        "path": "references/architecture.md",
+        "size_bytes": 1101,
+        "sha256": "ab2cabe660b98d73c84f0ce4942a43a915543535719d301f0ec9a09c5874f0d1"
+      },
+      {
+        "path": "references/triage.md",
+        "size_bytes": 901,
+        "sha256": "9b17e996f5f837aff8aa58d58135c4a5299f5c6f8a915d7d2134edfdd12e0396"
+      }
+    ],
+    "references_skipped": [],
+    "reference_count": 2,
+    "reference_bytes": 2002,
+    "limits": {
+      "max_documents": 5,
+      "max_bytes": 12000
+    },
+    "limits_reached": []
+  },
+  "skill_selection": {
+    "selected": "job-processing-triage",
+    "mode": "manual",
+    "reason": "Explicit Skill selection",
+    "path": "skills/job-processing-triage/SKILL.md",
+    "version": "1.0",
+    "instructions_sha256": "23df6a617491d891fa41252fb7aaeab2f40e8f06b83406251baef780108f325a"
+  },
+  "evidence": []
+}

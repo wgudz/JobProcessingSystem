@@ -1,0 +1,59 @@
+{
+  "session": {
+    "id": "6be447eaad25454884b145c9cfeb8868",
+    "repo_sha": "9eddee6112b3bd7879dd17a79ea638746a1a0437",
+    "provider": "OllamaProvider",
+    "model": "qwen3:4b",
+    "skill": "job-processing-triage",
+    "allow_exec": true,
+    "program_version": "0.1"
+  },
+  "skill_metadata": {
+    "name": "job-processing-triage",
+    "version": "1.0",
+    "instructions_sha256": "23df6a617491d891fa41252fb7aaeab2f40e8f06b83406251baef780108f325a",
+    "references_loaded": [
+      {
+        "path": "references/architecture.md",
+        "size_bytes": 1101,
+        "sha256": "ab2cabe660b98d73c84f0ce4942a43a915543535719d301f0ec9a09c5874f0d1"
+      },
+      {
+        "path": "references/triage.md",
+        "size_bytes": 901,
+        "sha256": "9b17e996f5f837aff8aa58d58135c4a5299f5c6f8a915d7d2134edfdd12e0396"
+      }
+    ],
+    "references_skipped": [],
+    "reference_count": 2,
+    "reference_bytes": 2002,
+    "limits": {
+      "max_documents": 5,
+      "max_bytes": 12000
+    },
+    "limits_reached": []
+  },
+  "skill_selection": {
+    "selected": "job-processing-triage",
+    "mode": "manual",
+    "reason": "Explicit Skill selection",
+    "path": "skills/job-processing-triage/SKILL.md",
+    "version": "1.0",
+    "instructions_sha256": "23df6a617491d891fa41252fb7aaeab2f40e8f06b83406251baef780108f325a"
+  },
+  "evidence": [
+    {
+      "id": "EVID-001",
+      "tool": "git_status",
+      "arguments": {},
+      "status": "OK",
+      "exit_code": null,
+      "duration_ms": 89,
+      "truncated": false,
+      "error": "",
+      "sha256": "31824efde68e2ed5cc48c6eae0510a528e674e7a42a461ab003b8d78908774f9",
+      "stdout": "{\"branch\": \"training/ai-job-processing\", \"head\": \"9eddee6112b3bd7879dd17a79ea638746a1a0437\", \"working_tree\": [{\"index\": \" \", \"worktree\": \"M\", \"path\": \"include/job_system/thread_safe_queue.h\"}, {\"index\": \" \", \"worktree\": \"M\", \"path\": \"src/statistics.cpp\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__init__.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__main__.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/__init__.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/__main__.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/cli.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/pr_review.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/providers.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/runner.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/skill_loader.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/skill_selector.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/__pycache__/tools.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/cli.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/pr_review.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/providers.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/runner.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/skill_loader.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/skill_selector.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/test_map.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"agentlab/tools.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/BUG-001.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/inc304.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk201-queue.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk201-statistics.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk202-doc-review.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk202-queue-review.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk206/no_ctest.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk206/priority.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"issues/sk206/statistics.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc304-red.log\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"reports/inc304-regression.patch\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/__pycache__/evaluate_skill_quality.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/__pycache__/regression_lab.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/__pycache__/run_skill_quality.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/check_environment.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/evaluate_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/prepare_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/regression_lab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/run_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"scripts/verify_lab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-concurrency-review/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-pr-review/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/agents/openai.yaml\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/references.json\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/references/architecture.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-processing-triage/references/triage.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"skills/job-regression-triage/SKILL.md\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_agentlab.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_job_concurrency_review.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_job_pr_review.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_regression_lab.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_sk202_contract.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_skill_quality.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_skill_references.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/__pycache__/test_skill_selector.cpython-313.pyc\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_agentlab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_job_concurrency_review.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_job_pr_review.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_regression_lab.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_skill_quality.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_skill_references.py\"}, {\"index\": \"?\", \"worktree\": \"?\", \"path\": \"tests_ai/test_skill_selector.py\"}]}",
+      "stderr": ""
+    }
+  ]
+}

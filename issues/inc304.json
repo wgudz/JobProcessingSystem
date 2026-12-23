@@ -1,0 +1,9 @@
+{
+    "expected":  "All tests should pass. Identify the cause of each failure separately and support each conclusion with evidence.",
+    "title":  "Multiple CTest failures",
+    "suspected_tests":  [
+                            "thread_safe_queue_test",
+                            "statistics_test"
+                        ],
+    "symptoms":  "Two tests fail after recent source changes. Investigate both failures and determine whether they share a common cause."
+}
